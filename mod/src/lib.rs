@@ -361,9 +361,12 @@ impl Hooks for Mod {
         }
 
         // 2. Register all 136 mystical crop blocks (`<crop>_crop`, age=0..7)
+        // Crops have no block item of their own (players plant and pick `<crop>_seeds`).
         for crop in CROPS {
             let crop_id = format!("{}_crop", crop.id);
             let mut block = mod_api::Block::new(&crop_id, "minecraft:wheat");
+            block.item = false;
+            block.pick_item = Some(crop.seeds.to_string());
             block.properties.render_shape = Some(RenderShape::Model);
             block.properties.occludes = Some(false);
             event.blocks.push(block);

@@ -744,6 +744,11 @@ def main():
                 data = json.loads(z.read(name))
                 # Strip custom NeoForge loaders if any
                 data.pop("loader", None)
+                # Point unused *_growth_accelerator_static models at existing base textures
+                if "textures" in data and isinstance(data["textures"], dict):
+                    for tk, tv in list(data["textures"].items()):
+                        if isinstance(tv, str) and tv.endswith("_growth_accelerator_static"):
+                            data["textures"][tk] = tv.removesuffix("_static")
                 write_json(ASSETS / rel, data)
 
         # Ensure every static block has a valid blockstate, model, and items/<id>.json
