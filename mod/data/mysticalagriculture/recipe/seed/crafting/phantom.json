@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MEM",
+    "ESE",
+    "MEM"
+  ],
+  "key": {
+    "E": "mysticalagriculture:tertium_essence",
+    "M": "minecraft:phantom_membrane",
+    "S": "mysticalagriculture:soulium_seed_base"
+  },
+  "result": {
+    "id": "mysticalagriculture:phantom_seeds",
+    "count": 1
+  }
+}

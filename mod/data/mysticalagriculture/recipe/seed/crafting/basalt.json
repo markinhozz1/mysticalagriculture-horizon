@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MEM",
+    "ESE",
+    "MEM"
+  ],
+  "key": {
+    "E": "mysticalagriculture:prudentium_essence",
+    "M": "minecraft:basalt",
+    "S": "mysticalagriculture:prosperity_seed_base"
+  },
+  "result": {
+    "id": "mysticalagriculture:basalt_seeds",
+    "count": 1
+  }
+}

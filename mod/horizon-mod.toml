@@ -1,0 +1,8 @@
+id = "mysticalagriculture"
+name = "Mystical Agriculture"
+version = "8.0.30"
+description = "Grow your resources! Essence crops, Infusion & Awakening Altars, Growth Accelerators, Seed Reprocessor, and mystical gear."
+authors = ["BlakeBr0"]
+api = "0.2"
+side = "both"
+capabilities = ["registries"]

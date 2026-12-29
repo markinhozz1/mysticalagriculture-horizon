@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GCG",
+    " S ",
+    " S "
+  ],
+  "key": {
+    "S": "mysticalagriculture:soulstone",
+    "C": "minecraft:glass",
+    "G": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "mysticalagriculture:essence_vessel",
+    "count": 1
+  }
+}

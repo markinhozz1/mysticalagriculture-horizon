@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "EEE",
+    "E E",
+    "EEE"
+  ],
+  "key": {
+    "E": "mysticalagriculture:zinc_essence"
+  },
+  "result": {
+    "id": "create:zinc_ingot",
+    "count": 4
+  }
+}

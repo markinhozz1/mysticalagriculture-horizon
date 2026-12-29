@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MEM",
+    "ESE",
+    "MEM"
+  ],
+  "key": {
+    "E": "mysticalagriculture:imperium_essence",
+    "M": "minecraft:lapis_block",
+    "S": "mysticalagriculture:prosperity_seed_base"
+  },
+  "result": {
+    "id": "mysticalagriculture:sapphire_seeds",
+    "count": 1
+  }
+}

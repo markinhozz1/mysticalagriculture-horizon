@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "EEE",
+    "E E",
+    "EEE"
+  ],
+  "key": {
+    "E": "mysticalagriculture:terrasteel_essence"
+  },
+  "result": {
+    "id": "minecraft:emerald_block",
+    "count": 2
+  }
+}

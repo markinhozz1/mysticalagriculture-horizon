@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CSC",
+    "SIS",
+    "CSC"
+  ],
+  "key": {
+    "C": "mysticalagriculture:creeper_essence",
+    "S": "mysticalagriculture:skeleton_essence",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "mysticalagriculture:blank_record",
+    "count": 1
+  }
+}

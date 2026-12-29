@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "RC ",
+    "SD ",
+    "   "
+  ],
+  "key": {
+    "R": "mysticalagriculture:blank_record",
+    "C": "mysticalagriculture:creeper_essence",
+    "S": "mysticalagriculture:skeleton_essence",
+    "D": "minecraft:red_dye"
+  },
+  "result": {
+    "id": "minecraft:music_disc_chirp",
+    "count": 1
+  }
+}

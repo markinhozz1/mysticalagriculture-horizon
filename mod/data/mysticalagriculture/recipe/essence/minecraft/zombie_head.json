@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "EEE",
+    "ESE",
+    "EEE"
+  ],
+  "key": {
+    "E": "mysticalagriculture:zombie_essence",
+    "S": "mysticalagriculture:blank_skull"
+  },
+  "result": {
+    "id": "minecraft:zombie_head",
+    "count": 1
+  }
+}

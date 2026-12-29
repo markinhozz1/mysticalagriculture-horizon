@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MEM",
+    "ESE",
+    "MEM"
+  ],
+  "key": {
+    "E": "mysticalagriculture:prudentium_essence",
+    "M": "minecraft:chicken",
+    "S": "mysticalagriculture:soulium_seed_base"
+  },
+  "result": {
+    "id": "mysticalagriculture:chicken_seeds",
+    "count": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MEM",
+    "ESE",
+    "MEM"
+  ],
+  "key": {
+    "E": "mysticalagriculture:prudentium_essence",
+    "M": "minecraft:ink_sac",
+    "S": "mysticalagriculture:soulium_seed_base"
+  },
+  "result": {
+    "id": "mysticalagriculture:squid_seeds",
+    "count": 1
+  }
+}

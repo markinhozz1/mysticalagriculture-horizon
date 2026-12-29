@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "EEE",
+    "E E",
+    "EEE"
+  ],
+  "key": {
+    "E": "mysticalagriculture:blitz_essence"
+  },
+  "result": {
+    "id": "minecraft:wind_charge",
+    "count": 4
+  }
+}

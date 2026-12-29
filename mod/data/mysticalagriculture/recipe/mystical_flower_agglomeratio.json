@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CO",
+    "PR"
+  ],
+  "key": {
+    "C": "minecraft:cornflower",
+    "O": "minecraft:orange_tulip",
+    "P": "minecraft:pink_tulip",
+    "R": "minecraft:poppy"
+  },
+  "result": {
+    "id": "mysticalagriculture:mystical_flower_agglomeratio",
+    "count": 1
+  }
+}

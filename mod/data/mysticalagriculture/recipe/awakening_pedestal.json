@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GCG",
+    " S ",
+    " S "
+  ],
+  "key": {
+    "S": "mysticalagriculture:soulstone",
+    "C": "minecraft:orange_wool",
+    "G": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "mysticalagriculture:awakening_pedestal",
+    "count": 1
+  }
+}

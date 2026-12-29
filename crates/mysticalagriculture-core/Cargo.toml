@@ -1,0 +1,8 @@
+[package]
+name = "mysticalagriculture-core"
+version = "8.0.30"
+edition = "2024"
+publish = false
+description = "Pure Rust domain logic, crop registry, machine recipes, and progression tiers for Mystical Agriculture 8.0.30."
+
+[dependencies]

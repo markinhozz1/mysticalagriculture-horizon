@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "   ",
+    "EEE",
+    "   "
+  ],
+  "key": {
+    "E": "mysticalagriculture:saltpeter_essence"
+  },
+  "result": {
+    "id": "minecraft:bone_meal",
+    "count": 8
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "RC ",
+    "SD ",
+    "   "
+  ],
+  "key": {
+    "R": "mysticalagriculture:blank_record",
+    "C": "mysticalagriculture:copper_essence",
+    "S": "mysticalagriculture:gold_essence",
+    "D": "minecraft:orange_dye"
+  },
+  "result": {
+    "id": "minecraft:music_disc_creator_music_box",
+    "count": 1
+  }
+}

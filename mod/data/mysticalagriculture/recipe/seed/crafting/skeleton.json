@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MEM",
+    "ESE",
+    "MEM"
+  ],
+  "key": {
+    "E": "mysticalagriculture:tertium_essence",
+    "M": "minecraft:bone",
+    "S": "mysticalagriculture:soulium_seed_base"
+  },
+  "result": {
+    "id": "mysticalagriculture:skeleton_seeds",
+    "count": 1
+  }
+}

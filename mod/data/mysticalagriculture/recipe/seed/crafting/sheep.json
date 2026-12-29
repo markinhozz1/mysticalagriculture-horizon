@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MEM",
+    "ESE",
+    "MEM"
+  ],
+  "key": {
+    "E": "mysticalagriculture:prudentium_essence",
+    "M": "minecraft:white_wool",
+    "S": "mysticalagriculture:soulium_seed_base"
+  },
+  "result": {
+    "id": "mysticalagriculture:sheep_seeds",
+    "count": 1
+  }
+}
