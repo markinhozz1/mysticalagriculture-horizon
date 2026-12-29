@@ -613,6 +613,84 @@ def write_json(path: Path, obj):
     path.write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
+def _hash_noise(x: int, y: int, seed: int) -> float:
+    """Deterministic 0..1 pixel noise for procedural 16x16 soil textures."""
+    n = (x * 374761393 + y * 668265263 + seed * 1442695041) & 0xFFFFFFFF
+    n = ((n ^ (n >> 13)) * 1274126177) & 0xFFFFFFFF
+    return ((n ^ (n >> 16)) & 0xFFFF) / 65535.0
+
+
+def _make_farmland_textures(rgb: int, seed: int) -> tuple[bytes, bytes, bytes]:
+    """Generate 100% original 16x16 RGBA (side, dry_top, moist_top) farmland textures pre-tinted to `rgb`."""
+    tr, tg, tb = (rgb >> 16) & 0xFF, (rgb >> 8) & 0xFF, rgb & 0xFF
+    # Subtle warm earth undertone mixed with the tier essence color
+    def shade(base_luma: float, tint_strength: float, moist: bool) -> tuple[int, int, int]:
+        er, eg, eb = 132.0 * base_luma, 96.0 * base_luma, 68.0 * base_luma
+        if moist:
+            base_luma *= 0.62
+            er *= 0.58
+            eg *= 0.58
+            eb *= 0.58
+        cr = tr * (0.45 + 0.55 * base_luma)
+        cg = tg * (0.45 + 0.55 * base_luma)
+        cb = tb * (0.45 + 0.55 * base_luma)
+        r = int(max(0, min(255, er * (1.0 - tint_strength) + cr * tint_strength)))
+        g = int(max(0, min(255, eg * (1.0 - tint_strength) + cg * tint_strength)))
+        b = int(max(0, min(255, eb * (1.0 - tint_strength) + cb * tint_strength)))
+        return r, g, b
+
+    side_px = bytearray(16 * 16 * 4)
+    dry_px = bytearray(16 * 16 * 4)
+    moist_px = bytearray(16 * 16 * 4)
+
+    for y in range(16):
+        # Furrow profile: 4 tilled ridges running horizontally across the 16x16 face
+        furrow_phase = y % 4
+        if furrow_phase == 0:
+            furrow_luma = 0.72
+        elif furrow_phase == 1:
+            furrow_luma = 1.06
+        elif furrow_phase == 2:
+            furrow_luma = 0.94
+        else:
+            furrow_luma = 0.64
+
+        for x in range(16):
+            idx = (y * 16 + x) * 4
+            n = _hash_noise(x, y, seed)
+            speck = _hash_noise(x, y, seed + 97)
+            # Side (dirt-like earth with subtle tier pebbles/veins)
+            s_luma = 0.78 + n * 0.36
+            s_tint = 0.72 if speck > 0.72 else 0.56
+            if speck < 0.08:
+                s_luma *= 0.72
+            sr, sg, sb = shade(s_luma, s_tint, False)
+            side_px[idx : idx + 4] = bytes([sr, sg, sb, 255])
+
+            # Top furrowed farmland (dry & moist)
+            t_luma = furrow_luma * (0.86 + n * 0.24)
+            t_tint = 0.78 if speck > 0.78 else 0.62
+            dr, dg, db = shade(t_luma, t_tint, False)
+            mr, mg, mb = shade(t_luma, min(0.88, t_tint + 0.08), True)
+            dry_px[idx : idx + 4] = bytes([dr, dg, db, 255])
+            moist_px[idx : idx + 4] = bytes([mr, mg, mb, 255])
+
+    return (
+        write_png_rgba(16, 16, side_px),
+        write_png_rgba(16, 16, dry_px),
+        write_png_rgba(16, 16, moist_px),
+    )
+
+
+FARMLAND_TIERS = [
+    ("inferium", 0x748E00, 11),
+    ("prudentium", 0x008C23, 23),
+    ("tertium", 0xB74900, 37),
+    ("imperium", 0x007FDB, 53),
+    ("supremium", 0xC40000, 71),
+]
+
+
 def write_item_def(item_id: str, model_ref: str):
     write_json(
         ASSETS / "items" / f"{item_id}.json",
@@ -773,6 +851,68 @@ def main():
                     },
                 )
             write_item_def(iid, f"{MOD_ID}:item/{iid}")
+
+        # 4b. Pre-tinted procedural textures & untinted models for the 5 Essence Farmlands
+        # (Horizon does not run Java BlockColor/ItemColor tint callbacks on `tintindex: 0`.)
+        tex_block_dir = ASSETS / "textures" / "block"
+        tex_block_dir.mkdir(parents=True, exist_ok=True)
+        for tier, rgb, seed in FARMLAND_TIERS:
+            fid = f"{tier}_farmland"
+            side_png, dry_png, moist_png = _make_farmland_textures(rgb, seed)
+            (tex_block_dir / f"{fid}_side.png").write_bytes(side_png)
+            (tex_block_dir / f"{fid}_top.png").write_bytes(dry_png)
+            (tex_block_dir / f"{fid}_top_moist.png").write_bytes(moist_png)
+
+            write_json(
+                ASSETS / "models" / "block" / f"{fid}.json",
+                {
+                    "parent": "minecraft:block/block",
+                    "textures": {
+                        "particle": f"{MOD_ID}:block/{fid}_side",
+                        "dirt": f"{MOD_ID}:block/{fid}_side",
+                        "top": f"{MOD_ID}:block/{fid}_top",
+                    },
+                    "elements": [
+                        {
+                            "from": [0, 0, 0],
+                            "to": [16, 15, 16],
+                            "faces": {
+                                "down": {"uv": [0, 0, 16, 16], "texture": "#dirt", "cullface": "down"},
+                                "up": {"uv": [0, 0, 16, 16], "texture": "#top"},
+                                "north": {"uv": [0, 1, 16, 16], "texture": "#dirt", "cullface": "north"},
+                                "south": {"uv": [0, 1, 16, 16], "texture": "#dirt", "cullface": "south"},
+                                "west": {"uv": [0, 1, 16, 16], "texture": "#dirt", "cullface": "west"},
+                                "east": {"uv": [0, 1, 16, 16], "texture": "#dirt", "cullface": "east"},
+                            },
+                        }
+                    ],
+                },
+            )
+            write_json(
+                ASSETS / "models" / "block" / f"{fid}_moist.json",
+                {
+                    "parent": f"{MOD_ID}:block/{fid}",
+                    "textures": {
+                        "particle": f"{MOD_ID}:block/{fid}_side",
+                        "dirt": f"{MOD_ID}:block/{fid}_side",
+                        "top": f"{MOD_ID}:block/{fid}_top_moist",
+                    },
+                },
+            )
+            write_json(
+                ASSETS / "blockstates" / f"{fid}.json",
+                {
+                    "variants": {
+                        **{f"moisture={m}": {"model": f"{MOD_ID}:block/{fid}"} for m in range(7)},
+                        "moisture=7": {"model": f"{MOD_ID}:block/{fid}_moist"},
+                    }
+                },
+            )
+            write_json(
+                ASSETS / "models" / "item" / f"{fid}.json",
+                {"parent": f"{MOD_ID}:block/{fid}"},
+            )
+            write_item_def(fid, f"{MOD_ID}:item/{fid}")
 
         # 5. Generate pre-tinted textures, blockstates, models & item defs for all 136 crops
         res_crop_7 = z.read("assets/mysticalagriculture/textures/block/mystical_resource_crop_7.png")
