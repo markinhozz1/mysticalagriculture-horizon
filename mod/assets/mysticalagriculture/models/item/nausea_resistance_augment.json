@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "mysticalagriculture:item/augment/nausea_resistance_augment"
-  }
-}

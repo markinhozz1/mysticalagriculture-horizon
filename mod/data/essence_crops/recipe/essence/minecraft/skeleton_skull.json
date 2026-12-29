@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "EEE",
+    "ESE",
+    "EEE"
+  ],
+  "key": {
+    "E": "essence_crops:skeleton_essence",
+    "S": "essence_crops:blank_skull"
+  },
+  "result": {
+    "id": "minecraft:skeleton_skull",
+    "count": 1
+  }
+}

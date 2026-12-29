@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MEM",
+    "ESE",
+    "MEM"
+  ],
+  "key": {
+    "E": "essence_crops:inferium_essence",
+    "M": "minecraft:stone",
+    "S": "essence_crops:prosperity_seed_base"
+  },
+  "result": {
+    "id": "essence_crops:stone_seeds",
+    "count": 1
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "essence_crops:item/tertium_crossbow",
+  "textures": {
+    "layer0": "essence_crops:item/gear/tertium_crossbow_arrow"
+  }
+}

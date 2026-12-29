@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MEM",
+    "ESE",
+    "MEM"
+  ],
+  "key": {
+    "E": "essence_crops:prudentium_essence",
+    "M": "minecraft:armadillo_scute",
+    "S": "essence_crops:soulium_seed_base"
+  },
+  "result": {
+    "id": "essence_crops:armadillo_seeds",
+    "count": 1
+  }
+}

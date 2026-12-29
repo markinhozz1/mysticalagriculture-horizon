@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ENE",
+    "   ",
+    "   "
+  ],
+  "key": {
+    "E": "essence_crops:nether_essence",
+    "N": "essence_crops:nature_essence"
+  },
+  "result": {
+    "id": "minecraft:nether_wart",
+    "count": 8
+  }
+}

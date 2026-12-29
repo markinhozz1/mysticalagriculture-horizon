@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " E ",
+    "EGE",
+    " E "
+  ],
+  "key": {
+    "E": "essence_crops:soul_dust",
+    "G": "minecraft:glass"
+  },
+  "result": {
+    "id": "essence_crops:soul_glass",
+    "count": 1
+  }
+}

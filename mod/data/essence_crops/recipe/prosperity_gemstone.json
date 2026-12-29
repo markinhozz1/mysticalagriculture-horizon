@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " # ",
+    "#G#",
+    " # "
+  ],
+  "key": {
+    "#": "essence_crops:prosperity_shard",
+    "G": "minecraft:diamond"
+  },
+  "result": {
+    "id": "essence_crops:prosperity_gemstone",
+    "count": 1
+  }
+}

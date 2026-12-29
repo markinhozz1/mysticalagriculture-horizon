@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "essence_crops:soulstone_bricks",
+  "result": {
+    "id": "essence_crops:soulstone_bricks_wall",
+    "count": 1
+  }
+}

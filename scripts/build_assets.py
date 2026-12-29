@@ -1,7 +1,7 @@
 """
 Extracts and adapts authentic assets, 3D models, textures, 16 language files,
 recipes, menu JSONs, worldgen, square icon.png, and Rust core tables for the
-Mystical Agriculture 8.0.30 Horizon port directly from the read-only reference JAR
+Essence Crops 8.0.30 Horizon port directly from the read-only reference JAR
 (`MysticalAgriculture-1.21.1-8.0.30.jar`).
 """
 
@@ -24,35 +24,35 @@ JAR_PATH = Path(
     )
 )
 MOD_DIR = ROOT / "mod"
-ASSETS = MOD_DIR / "assets" / "mysticalagriculture"
-DATA = MOD_DIR / "data" / "mysticalagriculture"
+ASSETS = MOD_DIR / "assets" / "essence_crops"
+DATA = MOD_DIR / "data" / "essence_crops"
 CORE_SRC = ROOT / "crates" / "mysticalagriculture-core" / "src"
 
-MOD_ID = "mysticalagriculture"
+MOD_ID = "essence_crops"
 MOD_VERSION = "8.0.30"
 
-# The 58 authentic Vanilla + Mystical Agriculture + AE2 + Create crops.
+# The 58 authentic Vanilla + Essence Crops + AE2 + Create crops.
 # (id, tier, is_mob, material_item, color_hex)
 VANILLA_CROPS = [
     # Elemental (Tier 1 equivalent, elemental)
-    ("air", 0, False, "mysticalagriculture:air_agglomeratio", 0xDAD64D),
-    ("earth", 0, False, "mysticalagriculture:earth_agglomeratio", 0x54DA4D),
-    ("water", 0, False, "mysticalagriculture:water_agglomeratio", 0x4D7EDA),
-    ("fire", 0, False, "mysticalagriculture:fire_agglomeratio", 0xDA4D4D),
+    ("air", 0, False, "essence_crops:air_agglomeratio", 0xDAD64D),
+    ("earth", 0, False, "essence_crops:earth_agglomeratio", 0x54DA4D),
+    ("water", 0, False, "essence_crops:water_agglomeratio", 0x4D7EDA),
+    ("fire", 0, False, "essence_crops:fire_agglomeratio", 0xDA4D4D),
     # Tier 1
-    ("inferium", 1, False, "mysticalagriculture:inferium_essence", 0x748E00),
+    ("inferium", 1, False, "essence_crops:inferium_essence", 0x748E00),
     ("stone", 1, False, "minecraft:stone", 0x8F8F8F),
     ("dirt", 1, False, "minecraft:dirt", 0x866043),
     ("wood", 1, False, "minecraft:oak_log", 0x6B5130),
     ("ice", 1, False, "minecraft:ice", 0x8EB9FF),
     ("deepslate", 1, False, "minecraft:deepslate", 0x4D4D52),
     # Tier 2
-    ("nature", 2, False, "mysticalagriculture:nature_agglomeratio", 0x4EA832),
-    ("dye", 2, False, "mysticalagriculture:dye_agglomeratio", 0xD946EF),
-    ("nether", 2, False, "mysticalagriculture:nether_agglomeratio", 0x8A2B2B),
+    ("nature", 2, False, "essence_crops:nature_agglomeratio", 0x4EA832),
+    ("dye", 2, False, "essence_crops:dye_agglomeratio", 0xD946EF),
+    ("nether", 2, False, "essence_crops:nether_agglomeratio", 0x8A2B2B),
     ("coal", 2, False, "minecraft:coal", 0x2F2F2F),
-    ("coral", 2, False, "mysticalagriculture:coral_agglomeratio", 0xE8639A),
-    ("honey", 2, False, "mysticalagriculture:honey_agglomeratio", 0xF5B935),
+    ("coral", 2, False, "essence_crops:coral_agglomeratio", 0xE8639A),
+    ("honey", 2, False, "essence_crops:honey_agglomeratio", 0xF5B935),
     ("amethyst", 2, False, "minecraft:amethyst_shard", 0x9B6CE8),
     ("pig", 2, True, "minecraft:porkchop", 0xF0A5A2),
     ("chicken", 2, True, "minecraft:chicken", 0xE8E2D8),
@@ -70,7 +70,7 @@ VANILLA_CROPS = [
     ("glowstone", 3, False, "minecraft:glowstone_dust", 0xF5D76E),
     ("redstone", 3, False, "minecraft:redstone", 0xD12222),
     ("obsidian", 3, False, "minecraft:obsidian", 0x3B2754),
-    ("prismarine", 3, False, "mysticalagriculture:prismarine_agglomeratio", 0x5FB5A4),
+    ("prismarine", 3, False, "essence_crops:prismarine_agglomeratio", 0x5FB5A4),
     ("sculk", 3, False, "minecraft:sculk", 0x0E4A52),
     ("zombie", 3, True, "minecraft:rotten_flesh", 0x4E7A40),
     ("skeleton", 3, True, "minecraft:bone", 0xD4D4C8),
@@ -87,9 +87,9 @@ VANILLA_CROPS = [
     ("gold", 4, False, "minecraft:gold_ingot", 0xFCEE4B),
     ("fluix", 4, False, "ae2:fluix_crystal", 0x8C52D9),
     ("lapis_lazuli", 4, False, "minecraft:lapis_lazuli", 0x2658C4),
-    ("end", 4, False, "mysticalagriculture:end_agglomeratio", 0xD9DF9E),
-    ("experience", 4, False, "mysticalagriculture:experience_capsule", 0xA8F542),
-    ("soulium", 4, False, "mysticalagriculture:soulium_dust", 0x8C563C),
+    ("end", 4, False, "essence_crops:end_agglomeratio", 0xD9DF9E),
+    ("experience", 4, False, "essence_crops:experience_capsule", 0xA8F542),
+    ("soulium", 4, False, "essence_crops:soulium_dust", 0x8C563C),
     ("breeze", 4, True, "minecraft:breeze_rod", 0xA2C4E8),
     ("blaze", 4, True, "minecraft:blaze_rod", 0xF59A23),
     ("ghast", 4, True, "minecraft:ghast_tear", 0xE6ECEF),
@@ -194,15 +194,15 @@ ALL_CROPS = VANILLA_CROPS + MODDED_CROPS
 CROP_BY_ID = {c[0]: c for c in ALL_CROPS}
 
 TIER_ESSENCE = {
-    0: "mysticalagriculture:inferium_essence",
-    1: "mysticalagriculture:inferium_essence",
-    2: "mysticalagriculture:prudentium_essence",
-    3: "mysticalagriculture:tertium_essence",
-    4: "mysticalagriculture:imperium_essence",
-    5: "mysticalagriculture:supremium_essence",
+    0: "essence_crops:inferium_essence",
+    1: "essence_crops:inferium_essence",
+    2: "essence_crops:prudentium_essence",
+    3: "essence_crops:tertium_essence",
+    4: "essence_crops:imperium_essence",
+    5: "essence_crops:supremium_essence",
 }
 
-# Authentic Mystical Agriculture container/workstation blocks:
+# Authentic Essence Crops container/workstation blocks:
 # block_id -> (total_slots, io_slots, kind)
 CONTAINER_BLOCKS = {
     "infusion_altar": (10, 10, "infusion_altar"),
@@ -216,7 +216,7 @@ CONTAINER_BLOCKS = {
     "tinkering_table": (5, 5, "tinkering_table"),
 }
 
-# Exact mapping of NeoForge `c:` / `minecraft:` / `mysticalagriculture:` tags to concrete items
+# Exact mapping of NeoForge `c:` / `minecraft:` / `essence_crops:` tags to concrete items
 TAG_MAP = {
     "c:ingots/iron": "minecraft:iron_ingot",
     "c:ingots/gold": "minecraft:gold_ingot",
@@ -302,25 +302,25 @@ TAG_MAP = {
     "minecraft:stone_crafting_materials": "minecraft:cobblestone",
     "minecraft:stone_tool_materials": "minecraft:cobblestone",
     "minecraft:soul_fire_base_blocks": "minecraft:soul_sand",
-    "mysticalagriculture:infusion_crystals": [
-        "mysticalagriculture:infusion_crystal",
-        "mysticalagriculture:master_infusion_crystal",
+    "essence_crops:infusion_crystals": [
+        "essence_crops:infusion_crystal",
+        "essence_crops:master_infusion_crystal",
     ],
-    "mysticalagriculture:essences": "mysticalagriculture:inferium_essence",
-    "mysticalagriculture:seeds": "mysticalagriculture:inferium_seeds",
-    "mysticalagriculture:diamond_scythes": "mysticalagriculture:diamond_scythe",
-    "mysticalagriculture:diamond_sickles": "mysticalagriculture:diamond_sickle",
-    "mysticalagriculture:watering_cans": "mysticalagriculture:watering_can",
+    "essence_crops:essences": "essence_crops:inferium_essence",
+    "essence_crops:seeds": "essence_crops:inferium_seeds",
+    "essence_crops:diamond_scythes": "essence_crops:diamond_scythe",
+    "essence_crops:diamond_sickles": "essence_crops:diamond_sickle",
+    "essence_crops:watering_cans": "essence_crops:watering_can",
     "minecraft:stairs": "minecraft:oak_stairs",
     "c:ores/inferium": [
-        "mysticalagriculture:inferium_ore",
-        "mysticalagriculture:deepslate_inferium_ore",
+        "essence_crops:inferium_ore",
+        "essence_crops:deepslate_inferium_ore",
     ],
     "c:ores/prosperity": [
-        "mysticalagriculture:prosperity_ore",
-        "mysticalagriculture:deepslate_prosperity_ore",
+        "essence_crops:prosperity_ore",
+        "essence_crops:deepslate_prosperity_ore",
     ],
-    "c:ores/soulium": "mysticalagriculture:soulium_ore",
+    "c:ores/soulium": "essence_crops:soulium_ore",
     # Modded-compatibility tag fallbacks for essence crafting recipes
     "c:rubbers": "minecraft:slime_ball",
     "c:silicon": "minecraft:sand",
@@ -733,7 +733,7 @@ def resolve_ingredient(ing, valid_items: set):
         if mapped:
             return mapped
         return None
-    if ing.get("type") == "mysticalagriculture:crop_component":
+    if ing.get("type") == "essence_crops:crop_component":
         crop = ing.get("crop", "").split(":")[-1]
         comp = ing.get("component")
         if crop not in CROP_BY_ID:
@@ -744,7 +744,7 @@ def resolve_ingredient(ing, valid_items: set):
         if comp == "essence":
             return TIER_ESSENCE[c[1]]
         if comp == "seed":
-            return "mysticalagriculture:soulium_seed_base" if c[2] else "mysticalagriculture:prosperity_seed_base"
+            return "essence_crops:soulium_seed_base" if c[2] else "essence_crops:prosperity_seed_base"
     if ing.get("type") == "neoforge:components":
         items = ing.get("items")
         if isinstance(items, str):
@@ -1027,16 +1027,16 @@ def main():
                         f"crop.mysticalagriculture.{cid}",
                         en_us.get(f"crop.mysticalagriculture.{cid}", cid.replace("_", " ").title()),
                     )
-                    lang[f"block.mysticalagriculture.{cid}_crop"] = crop_fmt.replace("%s", cname)
+                    lang[f"block.essence_crops.{cid}_crop"] = crop_fmt.replace("%s", cname)
                     if cid != "inferium":
-                        lang[f"item.mysticalagriculture.{cid}_essence"] = ess_fmt.replace("%s", cname)
-                    lang[f"item.mysticalagriculture.{cid}_seeds"] = seed_fmt.replace("%s", cname)
+                        lang[f"item.essence_crops.{cid}_essence"] = ess_fmt.replace("%s", cname)
+                    lang[f"item.essence_crops.{cid}_seeds"] = seed_fmt.replace("%s", cname)
                 for aug in augments:
                     aname = lang.get(
                         f"augment.mysticalagriculture.{aug}",
                         en_us.get(f"augment.mysticalagriculture.{aug}", aug.replace("_", " ").title()),
                     )
-                    lang[f"item.mysticalagriculture.{aug}_augment"] = aug_fmt.replace("%s", aname)
+                    lang[f"item.essence_crops.{aug}_augment"] = aug_fmt.replace("%s", aname)
                 write_json(ASSETS / "lang" / Path(name).name, lang)
                 lang_count += 1
         print(f"Generated {lang_count} enriched language files")
@@ -1180,7 +1180,7 @@ def main():
                 write_json(DATA / "recipe" / rel, out_rec)
                 converted_recipes += 1
 
-            elif rtype == "mysticalagriculture:infusion":
+            elif rtype == "essence_crops:infusion":
                 res = rec.get("result", {})
                 res_id = res.get("id", "")
                 if not is_allowed_item(res_id, valid_items):
@@ -1197,7 +1197,7 @@ def main():
                 if ok and isinstance(center, str):
                     infusion_recipes.append((center, pedestals, res_id, res.get("count", 1)))
 
-            elif rtype == "mysticalagriculture:awakening":
+            elif rtype == "essence_crops:awakening":
                 res = rec.get("result", {})
                 res_id = res.get("id", "")
                 if not is_allowed_item(res_id, valid_items):
@@ -1215,14 +1215,14 @@ def main():
                 if ok and isinstance(center, str):
                     awakening_recipes.append((center, pedestals, essences, res_id, res.get("count", 1)))
 
-            elif rtype == "mysticalagriculture:reprocessor":
+            elif rtype == "essence_crops:reprocessor":
                 res = rec.get("result", {})
                 res_id = res.get("id", "")
                 inp = resolve_ingredient(rec.get("input"), valid_items)
                 if inp and isinstance(inp, str) and res_id in valid_items:
                     reprocessor_recipes.append((inp, res_id, res.get("count", 2)))
 
-            elif rtype == "mysticalagriculture:enchanter":
+            elif rtype == "essence_crops:enchanter":
                 ench = rec.get("enchantment", "")
                 ings = []
                 ok = True
@@ -1237,7 +1237,7 @@ def main():
                 if ok and len(ings) == 2 and ench:
                     enchanter_recipes.append((ings[0][0], ings[0][1], ings[1][0], ings[1][1], ench))
 
-            elif rtype == "mysticalagriculture:soul_extraction":
+            elif rtype == "essence_crops:soul_extraction":
                 inp = resolve_ingredient(rec.get("input"), valid_items)
                 res = rec.get("result", {})
                 mob_type = res.get("type", "").split(":")[-1]
@@ -1245,7 +1245,7 @@ def main():
                 if inp and isinstance(inp, str) and mob_type in CROP_BY_ID:
                     soul_extraction_recipes.append((inp, f"{MOD_ID}:{mob_type}_essence", souls))
 
-            elif rtype == "mysticalagriculture:soulium_spawner":
+            elif rtype == "essence_crops:soulium_spawner":
                 inp = rec.get("input", {})
                 inp_id = inp.get("item", "")
                 cnt = inp.get("count", 12)
@@ -1315,11 +1315,11 @@ def main():
             ("minecraft:salmon", "minecraft:cooked_salmon"),
             ("minecraft:potato", "minecraft:baked_potato"),
             ("minecraft:oak_log", "minecraft:charcoal"),
-            ("mysticalagriculture:inferium_ore", "mysticalagriculture:inferium_essence"),
-            ("mysticalagriculture:deepslate_inferium_ore", "mysticalagriculture:inferium_essence"),
-            ("mysticalagriculture:prosperity_ore", "mysticalagriculture:prosperity_shard"),
-            ("mysticalagriculture:deepslate_prosperity_ore", "mysticalagriculture:prosperity_shard"),
-            ("mysticalagriculture:soulium_ore", "mysticalagriculture:soulium_dust"),
+            ("essence_crops:inferium_ore", "essence_crops:inferium_essence"),
+            ("essence_crops:deepslate_inferium_ore", "essence_crops:inferium_essence"),
+            ("essence_crops:prosperity_ore", "essence_crops:prosperity_shard"),
+            ("essence_crops:deepslate_prosperity_ore", "essence_crops:prosperity_shard"),
+            ("essence_crops:soulium_ore", "essence_crops:soulium_dust"),
         ]:
             furnace_recipes.append((inp, out, 1))
 
@@ -1374,8 +1374,8 @@ def main():
         for cid, tier, is_mob, mat, rgb in ALL_CROPS:
             lines.append(
                 f'    CropDef {{ id: "{cid}", tier: {tier}, is_mob: {str(is_mob).lower()}, '
-                f'material: "{mat}", essence: "mysticalagriculture:{cid}_essence", '
-                f'seeds: "mysticalagriculture:{cid}_seeds", crop_block: "mysticalagriculture:{cid}_crop", '
+                f'material: "{mat}", essence: "essence_crops:{cid}_essence", '
+                f'seeds: "essence_crops:{cid}_seeds", crop_block: "essence_crops:{cid}_crop", '
                 f'color: 0x{rgb:06X} }},'
             )
         lines.append("];")

@@ -1,0 +1,8 @@
+{
+  "parent": "essence_crops:block/prudentium_farmland",
+  "textures": {
+    "particle": "essence_crops:block/prudentium_farmland_side",
+    "dirt": "essence_crops:block/prudentium_farmland_side",
+    "top": "essence_crops:block/prudentium_farmland_top_moist"
+  }
+}

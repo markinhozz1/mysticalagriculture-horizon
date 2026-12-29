@@ -1,0 +1,6 @@
+{
+  "parent": "essence_crops:item/supremium_crossbow",
+  "textures": {
+    "layer0": "essence_crops:item/gear/supremium_crossbow_arrow"
+  }
+}

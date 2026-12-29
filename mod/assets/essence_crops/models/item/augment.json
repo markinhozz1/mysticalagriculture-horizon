@@ -1,0 +1,7 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "essence_crops:item/augment_0",
+    "layer1": "essence_crops:item/augment_1"
+  }
+}

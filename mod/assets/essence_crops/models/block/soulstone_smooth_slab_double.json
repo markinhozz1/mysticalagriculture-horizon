@@ -1,0 +1,7 @@
+{
+  "parent": "block/cube_column",
+  "textures": {
+    "end": "essence_crops:block/soulstone_smooth",
+    "side": "essence_crops:block/soulstone_smooth_slab_side"
+  }
+}

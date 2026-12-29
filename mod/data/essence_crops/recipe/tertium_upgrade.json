@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "EIE",
+    "IUI",
+    "EIE"
+  ],
+  "key": {
+    "E": "essence_crops:tertium_essence",
+    "I": "essence_crops:tertium_ingot",
+    "U": "essence_crops:prudentium_upgrade"
+  },
+  "result": {
+    "id": "essence_crops:tertium_upgrade",
+    "count": 1
+  }
+}

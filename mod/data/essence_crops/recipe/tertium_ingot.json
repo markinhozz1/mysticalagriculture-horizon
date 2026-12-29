@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "essence_crops:prosperity_ingot",
+    "essence_crops:tertium_essence",
+    "essence_crops:tertium_essence"
+  ],
+  "result": {
+    "id": "essence_crops:tertium_ingot",
+    "count": 1
+  }
+}

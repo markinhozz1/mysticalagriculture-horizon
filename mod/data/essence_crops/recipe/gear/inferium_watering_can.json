@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "FGF",
+    "ISI",
+    "FGF"
+  ],
+  "key": {
+    "G": "essence_crops:inferium_ingot",
+    "I": "essence_crops:inferium_ingot",
+    "S": "essence_crops:watering_can",
+    "F": "essence_crops:mystical_fertilizer"
+  },
+  "result": {
+    "id": "essence_crops:inferium_watering_can",
+    "count": 1
+  }
+}

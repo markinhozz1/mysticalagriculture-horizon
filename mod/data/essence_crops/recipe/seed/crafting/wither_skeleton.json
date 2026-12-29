@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MEM",
+    "ESE",
+    "MEM"
+  ],
+  "key": {
+    "E": "essence_crops:supremium_essence",
+    "M": "minecraft:wither_skeleton_skull",
+    "S": "essence_crops:soulium_seed_base"
+  },
+  "result": {
+    "id": "essence_crops:wither_skeleton_seeds",
+    "count": 1
+  }
+}

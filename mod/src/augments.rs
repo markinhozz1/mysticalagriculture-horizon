@@ -1,4 +1,4 @@
-//! Functional Augments engine for Mystical Agriculture (Horizon SDK `api = "0.2"`).
+//! Functional Augments engine for Essence Crops (Horizon SDK `api = "0.2"`).
 //!
 //! Provides:
 //! 1. [`tick_tinkering_table`] — equips/reads back augments between Tinkering Table slots `1..=2`
@@ -7,11 +7,11 @@
 //!    no-fall-damage, and negative-effect-resistance augments from worn armor (`36..=39`) and
 //!    held tools (selected hotbar slot + offhand `40`).
 //! 3. [`handle_mining_aoe`] — breaks matching neighboring blocks in a 3x3 / 5x5 / 7x7 / 9x9 plane
-//!    when a Mystical Agriculture mining tool carries `mining_aoe_i_augment..=mining_aoe_iv_augment`.
+//!    when a Essence Crops mining tool carries `mining_aoe_i_augment..=mining_aoe_iv_augment`.
 //! 4. [`handle_tilling_aoe`] — tills tillable blocks in a 3x3 / 5x5 / 7x7 / 9x9 XZ plane when a
-//!    Mystical Agriculture tilling tool carries `tilling_aoe_i_augment..=tilling_aoe_iv_augment`.
+//!    Essence Crops tilling tool carries `tilling_aoe_i_augment..=tilling_aoe_iv_augment`.
 //! 5. [`handle_pathing_aoe`] — converts dirt/grass blocks to `minecraft:dirt_path` in a
-//!    3x3 / 5x5 / 7x7 / 9x9 XZ plane when a Mystical Agriculture shovel/staff carries
+//!    3x3 / 5x5 / 7x7 / 9x9 XZ plane when a Essence Crops shovel/staff carries
 //!    `pathing_aoe_i_augment..=pathing_aoe_iv_augment`.
 //! 6. [`handle_attack_aoe`] — deals AoE melee damage around the struck target when a Mystical
 //!    Agriculture weapon/tool carries `attack_aoe_i_augment..=attack_aoe_iii_augment`.
@@ -28,7 +28,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 
 const CUSTOM_DATA_KEY: &str = "minecraft:custom_data";
 const AUGMENTS_NBT_KEY: &str = "ma_augments";
-const STEP_ASSIST_MODIFIER_ID: &str = "mysticalagriculture:step_assist_augment";
+const STEP_ASSIST_MODIFIER_ID: &str = "essence_crops:step_assist_augment";
 
 /// Tracks players who currently have creative-style flight granted by `flight_augment`,
 /// so we only revoke flight when they unequip the augment (never overriding other mods or creative mode).
@@ -81,7 +81,7 @@ pub fn clear_runtime_state() {
     IN_AOE_ATTACK.store(false, Ordering::SeqCst);
 }
 
-/// Returns `true` if `item_id` is a Mystical Agriculture augmentable tool or armor piece
+/// Returns `true` if `item_id` is a Essence Crops augmentable tool or armor piece
 /// (`inferium_*` through `awakened_supremium_*`).
 pub fn is_augmentable_gear(item_id: &str) -> bool {
     let bare = bare_id(item_id);
@@ -117,7 +117,7 @@ fn has_augmentable_suffix(item_id: &str, suffixes: &[&str]) -> bool {
     is_augmentable_gear(bare) && suffixes.iter().any(|suffix| bare.ends_with(suffix))
 }
 
-/// Returns `true` if `item_id` is a Mystical Agriculture mining tool eligible for Mining AoE.
+/// Returns `true` if `item_id` is a Essence Crops mining tool eligible for Mining AoE.
 pub fn is_mining_tool(item_id: &str) -> bool {
     has_augmentable_suffix(
         item_id,
@@ -125,17 +125,17 @@ pub fn is_mining_tool(item_id: &str) -> bool {
     )
 }
 
-/// Returns `true` if `item_id` is a Mystical Agriculture tool eligible for Tilling AoE.
+/// Returns `true` if `item_id` is a Essence Crops tool eligible for Tilling AoE.
 pub fn is_tilling_tool(item_id: &str) -> bool {
     has_augmentable_suffix(item_id, &["_hoe", "_sickle", "_scythe", "_staff"])
 }
 
-/// Returns `true` if `item_id` is a Mystical Agriculture tool eligible for Pathing AoE.
+/// Returns `true` if `item_id` is a Essence Crops tool eligible for Pathing AoE.
 pub fn is_pathing_tool(item_id: &str) -> bool {
     has_augmentable_suffix(item_id, &["_shovel", "_staff"])
 }
 
-/// Returns `true` if `item_id` is a Mystical Agriculture weapon/tool eligible for Attack AoE.
+/// Returns `true` if `item_id` is a Essence Crops weapon/tool eligible for Attack AoE.
 pub fn is_attack_tool(item_id: &str) -> bool {
     has_augmentable_suffix(item_id, &["_sword", "_axe", "_scythe", "_staff"])
 }
@@ -255,7 +255,7 @@ pub fn attack_aoe_radius(stack: &ItemStack) -> Option<f64> {
 /// 1. Tinkering Table station tick (`tinkering_table`).
 ///
 /// Slot layout:
-/// - Slot `0`: Mystical Agriculture tool or armor (`inferium_*`..`awakened_supremium_*`).
+/// - Slot `0`: Essence Crops tool or armor (`inferium_*`..`awakened_supremium_*`).
 /// - Slots `1..=2`: Augment slots (`*_augment`, max stack 1).
 ///
 /// State stored in `event.entity.data`:
@@ -508,7 +508,7 @@ pub fn tick_player_augments(host: &mut dyn ServerHost, tick_num: u64) {
 /// Intended to be called from `Hooks::player_destroyed_block` (or deferred from it) with the
 /// player's held `tool_stack`.
 ///
-/// If `tool_stack` is a Mystical Agriculture mining tool with a Mining AoE augment:
+/// If `tool_stack` is a Essence Crops mining tool with a Mining AoE augment:
 /// - `mining_aoe_i_augment`: 3x3 (radius 1)
 /// - `mining_aoe_ii_augment`: 5x5 (radius 2)
 /// - `mining_aoe_iii_augment`: 7x7 (radius 3)
@@ -656,7 +656,7 @@ pub fn handle_pathing_aoe(
 /// 6. Attack AoE handler (`attack_aoe_i_augment..=attack_aoe_iii_augment`).
 ///
 /// Intended to be called from `Hooks::attack_entity` on the server when a player strikes an
-/// entity with an eligible Mystical Agriculture weapon (`_sword`, `_axe`, `_scythe`, `_staff`).
+/// entity with an eligible Essence Crops weapon (`_sword`, `_axe`, `_scythe`, `_staff`).
 ///
 /// Radii around `target_pos`:
 /// - `attack_aoe_i_augment`: `2.0` blocks
@@ -1078,25 +1078,25 @@ mod tests {
 
     #[test]
     fn tool_eligibility_matches_ma_tiers_and_suffixes() {
-        assert!(is_tilling_tool("mysticalagriculture:inferium_hoe"));
-        assert!(is_tilling_tool("mysticalagriculture:supremium_sickle"));
-        assert!(is_tilling_tool("mysticalagriculture:imperium_scythe"));
-        assert!(is_tilling_tool("mysticalagriculture:awakened_supremium_staff"));
-        assert!(!is_tilling_tool("mysticalagriculture:inferium_shovel"));
-        assert!(!is_tilling_tool("mysticalagriculture:diamond_sickle"));
+        assert!(is_tilling_tool("essence_crops:inferium_hoe"));
+        assert!(is_tilling_tool("essence_crops:supremium_sickle"));
+        assert!(is_tilling_tool("essence_crops:imperium_scythe"));
+        assert!(is_tilling_tool("essence_crops:awakened_supremium_staff"));
+        assert!(!is_tilling_tool("essence_crops:inferium_shovel"));
+        assert!(!is_tilling_tool("essence_crops:diamond_sickle"));
         assert!(!is_tilling_tool("minecraft:diamond_hoe"));
 
-        assert!(is_pathing_tool("mysticalagriculture:prudentium_shovel"));
-        assert!(is_pathing_tool("mysticalagriculture:tertium_staff"));
-        assert!(!is_pathing_tool("mysticalagriculture:tertium_hoe"));
+        assert!(is_pathing_tool("essence_crops:prudentium_shovel"));
+        assert!(is_pathing_tool("essence_crops:tertium_staff"));
+        assert!(!is_pathing_tool("essence_crops:tertium_hoe"));
         assert!(!is_pathing_tool("minecraft:netherite_shovel"));
 
-        assert!(is_attack_tool("mysticalagriculture:inferium_sword"));
-        assert!(is_attack_tool("mysticalagriculture:prudentium_axe"));
-        assert!(is_attack_tool("mysticalagriculture:supremium_scythe"));
-        assert!(is_attack_tool("mysticalagriculture:awakened_supremium_staff"));
-        assert!(!is_attack_tool("mysticalagriculture:supremium_hoe"));
-        assert!(!is_attack_tool("mysticalagriculture:supremium_shovel"));
+        assert!(is_attack_tool("essence_crops:inferium_sword"));
+        assert!(is_attack_tool("essence_crops:prudentium_axe"));
+        assert!(is_attack_tool("essence_crops:supremium_scythe"));
+        assert!(is_attack_tool("essence_crops:awakened_supremium_staff"));
+        assert!(!is_attack_tool("essence_crops:supremium_hoe"));
+        assert!(!is_attack_tool("essence_crops:supremium_shovel"));
         assert!(!is_attack_tool("minecraft:diamond_sword"));
     }
 

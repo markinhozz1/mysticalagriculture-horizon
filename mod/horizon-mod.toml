@@ -1,8 +1,8 @@
-id = "mysticalagriculture"
-name = "Mystical Agriculture"
+id = "essence_crops"
+name = "Essence Crops"
 version = "8.0.30"
-description = "Grow your resources! Essence crops, Infusion & Awakening Altars, Growth Accelerators, Seed Reprocessor, and mystical gear."
-authors = ["BlakeBr0"]
+description = "Grow your resources! 136 essence crops, Infusion & Awakening Altars with 3D pedestal displays, 55 augments, Growth Accelerators, Seed Reprocessor, and mystical gear."
+authors = ["markinhozz1", "BlakeBr0"]
 api = "0.2"
 side = "both"
 capabilities = ["registries"]

@@ -1,0 +1,14 @@
+# Essence Crops — Third-Party Notice
+
+This Horizon (Rust/WASM, API 0.2) mod is an unofficial port and rebrand of
+**Mystical Agriculture (8.0.30)** by **BlakeBr0**:
+- Upstream repository: https://github.com/BlakeBr0/MysticalAgriculture
+- Upstream license: MIT License
+
+Credits from upstream `neoforge.mods.toml`:
+- Author: BlakeBr0
+- Credits: Mark719, xun468, Cavemanrockx
+
+All Java code was rewritten from scratch in Rust/WASM for the Horizon engine
+(`essence_crops`). Original textures, models, and translations from Mystical
+Agriculture 8.0.30 are adapted under the terms of the MIT License.

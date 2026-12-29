@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " E ",
+    "EAE",
+    " E "
+  ],
+  "key": {
+    "E": "essence_crops:stone_essence",
+    "A": "essence_crops:fire_essence"
+  },
+  "result": {
+    "id": "minecraft:tuff",
+    "count": 12
+  }
+}

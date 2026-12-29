@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " # ",
+    "#X#",
+    " # "
+  ],
+  "key": {
+    "#": "essence_crops:inferium_block",
+    "X": "essence_crops:master_infusion_crystal"
+  },
+  "result": {
+    "id": "essence_crops:prudentium_block",
+    "count": 1
+  }
+}

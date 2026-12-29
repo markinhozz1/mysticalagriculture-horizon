@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "EEE",
+    "EBE",
+    "EEE"
+  ],
+  "key": {
+    "E": "essence_crops:enderman_essence",
+    "B": "essence_crops:blaze_essence"
+  },
+  "result": {
+    "id": "minecraft:ender_eye",
+    "count": 3
+  }
+}

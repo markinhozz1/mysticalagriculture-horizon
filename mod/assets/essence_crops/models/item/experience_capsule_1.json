@@ -1,0 +1,7 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "essence_crops:item/experience_capsule",
+    "layer1": "essence_crops:item/experience_capsule_inner_1"
+  }
+}

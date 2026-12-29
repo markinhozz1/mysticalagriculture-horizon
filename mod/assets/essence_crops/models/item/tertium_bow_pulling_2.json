@@ -1,0 +1,6 @@
+{
+  "parent": "essence_crops:item/tertium_bow",
+  "textures": {
+    "layer0": "essence_crops:item/gear/tertium_bow_pulling_2"
+  }
+}

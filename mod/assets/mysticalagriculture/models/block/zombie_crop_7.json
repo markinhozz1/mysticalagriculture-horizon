@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/crop",
-  "render_type": "cutout",
-  "textures": {
-    "crop": "mysticalagriculture:block/crop/zombie_crop_7"
-  }
-}

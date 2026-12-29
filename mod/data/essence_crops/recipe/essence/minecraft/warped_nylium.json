@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "EEE",
+    "NNN",
+    "EEE"
+  ],
+  "key": {
+    "E": "essence_crops:nether_essence",
+    "N": "essence_crops:nature_essence"
+  },
+  "result": {
+    "id": "minecraft:warped_nylium",
+    "count": 20
+  }
+}

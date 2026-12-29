@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " S ",
+    "G G",
+    " S "
+  ],
+  "key": {
+    "S": "essence_crops:soulium_ingot",
+    "G": "essence_crops:soul_glass"
+  },
+  "result": {
+    "id": "essence_crops:experience_capsule",
+    "count": 1
+  }
+}

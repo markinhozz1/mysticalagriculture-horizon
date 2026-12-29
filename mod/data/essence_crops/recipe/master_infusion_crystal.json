@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "%#%",
+    "#X#",
+    "%#%"
+  ],
+  "key": {
+    "#": "essence_crops:prosperity_shard",
+    "%": "essence_crops:supremium_essence",
+    "X": "essence_crops:supremium_gemstone"
+  },
+  "result": {
+    "id": "essence_crops:master_infusion_crystal",
+    "count": 1
+  }
+}

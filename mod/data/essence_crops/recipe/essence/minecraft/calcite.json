@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "EEE",
+    "EAE",
+    "EEE"
+  ],
+  "key": {
+    "E": "essence_crops:stone_essence",
+    "A": "essence_crops:amethyst_essence"
+  },
+  "result": {
+    "id": "minecraft:calcite",
+    "count": 20
+  }
+}

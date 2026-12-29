@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SIS",
+    "IDI",
+    "SIS"
+  ],
+  "key": {
+    "S": "essence_crops:prosperity_shard",
+    "I": "essence_crops:prosperity_ingot",
+    "D": "minecraft:diamond"
+  },
+  "result": {
+    "id": "essence_crops:upgrade_base",
+    "count": 1
+  }
+}

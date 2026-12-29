@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MEM",
+    "ESE",
+    "MEM"
+  ],
+  "key": {
+    "E": "essence_crops:supremium_essence",
+    "M": "minecraft:diamond",
+    "S": "essence_crops:prosperity_seed_base"
+  },
+  "result": {
+    "id": "essence_crops:diamond_seeds",
+    "count": 1
+  }
+}

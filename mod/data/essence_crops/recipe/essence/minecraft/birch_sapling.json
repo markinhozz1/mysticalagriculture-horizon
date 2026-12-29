@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "   ",
+    "  E",
+    "EF "
+  ],
+  "key": {
+    "E": "essence_crops:wood_essence",
+    "F": "essence_crops:nature_essence"
+  },
+  "result": {
+    "id": "minecraft:birch_sapling",
+    "count": 8
+  }
+}

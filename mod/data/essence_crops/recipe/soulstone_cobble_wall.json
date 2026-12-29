@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "essence_crops:soulstone_cobble"
+  },
+  "result": {
+    "id": "essence_crops:soulstone_cobble_wall",
+    "count": 6
+  }
+}

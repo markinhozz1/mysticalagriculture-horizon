@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "EIE",
+    "IUI",
+    "EIE"
+  ],
+  "key": {
+    "E": "essence_crops:inferium_essence",
+    "I": "essence_crops:inferium_ingot",
+    "U": "essence_crops:upgrade_base"
+  },
+  "result": {
+    "id": "essence_crops:inferium_upgrade",
+    "count": 1
+  }
+}

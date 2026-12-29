@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "%#%",
+    "#X#",
+    "%#%"
+  ],
+  "key": {
+    "#": "minecraft:bone_meal",
+    "%": "essence_crops:inferium_essence",
+    "X": "minecraft:diamond"
+  },
+  "result": {
+    "id": "essence_crops:mystical_fertilizer",
+    "count": 4
+  }
+}

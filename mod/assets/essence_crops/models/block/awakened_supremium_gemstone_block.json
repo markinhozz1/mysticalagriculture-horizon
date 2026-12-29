@@ -1,0 +1,6 @@
+{
+  "parent": "block/cube_all",
+  "textures": {
+    "all": "essence_crops:block/awakened_supremium_gemstone_block"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "EEE",
+    "ESE",
+    "EEE"
+  ],
+  "key": {
+    "E": "essence_crops:creeper_essence",
+    "S": "essence_crops:blank_skull"
+  },
+  "result": {
+    "id": "minecraft:creeper_head",
+    "count": 1
+  }
+}

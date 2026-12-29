@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "EEE",
+    "   ",
+    "   "
+  ],
+  "key": {
+    "E": "essence_crops:pig_essence"
+  },
+  "result": {
+    "id": "minecraft:porkchop",
+    "count": 6
+  }
+}

@@ -1,4 +1,4 @@
-//! Horizon WASM implementation of Mystical Agriculture 8.0.30 (`mysticalagriculture`).
+//! Horizon WASM implementation of Essence Crops 8.0.30 (`essence_crops`).
 //!
 //! Full parity with `MysticalAgriculture-1.21.1-8.0.30.jar`:
 //! - All 72 static blocks + 136 mystical crop blocks (`<crop>_crop`, age 0..7, including AE2, Create & modded crops)
@@ -186,7 +186,7 @@ fn consume_fuel_slot(host: &dyn ServerHost, items: &mut [Option<ItemStack>], slo
     true
 }
 
-/// Custom Mystical Agriculture GUI layouts for all 9 stations.
+/// Custom Essence Crops GUI layouts for all 9 stations.
 fn screen_for_container(def: &ContainerDef) -> Screen {
     match def.block_id {
         // Infusion Altar: 3x3 altar ring (slot 0 = center, slots 1..=8 = 8 pedestals) -> slot 9 = output
@@ -331,7 +331,7 @@ fn screen_for_container(def: &ContainerDef) -> Screen {
 #[mod_api::horizon_mod]
 impl Hooks for Mod {
     fn blocks(&self, _: &RegistrationContext, event: &mut BlocksEvent<'_>) {
-        // 1. Register all 72 static Mystical Agriculture blocks
+        // 1. Register all 72 static Essence Crops blocks
         for def in STATIC_BLOCKS {
             let mut block = mod_api::Block::new(def.id, def.template);
             block.properties.render_shape = Some(RenderShape::Model);
@@ -395,10 +395,10 @@ impl Hooks for Mod {
                         enchanter_souls::infusion_crystal_max_damage() as i32,
                     )),
                 ));
-                item.crafting_remainder = Some("mysticalagriculture:infusion_crystal".to_string());
+                item.crafting_remainder = Some("essence_crops:infusion_crystal".to_string());
             } else if *id == "master_infusion_crystal" {
                 item.crafting_remainder =
-                    Some("mysticalagriculture:master_infusion_crystal".to_string());
+                    Some("essence_crops:master_infusion_crystal".to_string());
             }
             event.items.push(item);
         }
@@ -408,7 +408,7 @@ impl Hooks for Mod {
         // 0. Pre-resolve block/item keys for custom block_drops (LevelHost-only hook).
         let _ = DROP_KEYS.set(farming::DropKeys::resolve(registrar));
 
-        // 1. Register a single BlockEntityType for all 9 functional Mystical Agriculture stations.
+        // 1. Register a single BlockEntityType for all 9 functional Essence Crops stations.
         // Never call registrar.block_part on these blocks (block_entity_part auto-attaches BlockPart).
         let container_ids: Vec<&'static str> = CONTAINERS.iter().map(|c| c.block_id).collect();
         let kind = registrar
@@ -417,7 +417,7 @@ impl Hooks for Mod {
             .build();
         registrar
             .block_entity_part(&kind, MysticalStation)
-            .expect("register Mystical Agriculture station block entity part");
+            .expect("register Essence Crops station block entity part");
 
         for def in CONTAINERS {
             let full_id = format!("{MOD_ID}:{}", def.block_id);
@@ -446,9 +446,9 @@ impl Hooks for Mod {
         // 3. Register MysticalPedestalBlock on physical multiblock pedestals & essence vessel
         // (none of these are in CONTAINERS).
         for pedestal_id in [
-            "mysticalagriculture:infusion_pedestal",
-            "mysticalagriculture:awakening_pedestal",
-            "mysticalagriculture:essence_vessel",
+            "essence_crops:infusion_pedestal",
+            "essence_crops:awakening_pedestal",
+            "essence_crops:essence_vessel",
         ] {
             let key = registrar.block_key(pedestal_id);
             registrar.block_part(key, MysticalPedestalBlock);
@@ -461,33 +461,33 @@ impl Hooks for Mod {
             registrar.item_part(key, MysticalFarmTool);
         }
         for farm_item in [
-            "mysticalagriculture:inferium_essence",
-            "mysticalagriculture:prudentium_essence",
-            "mysticalagriculture:tertium_essence",
-            "mysticalagriculture:imperium_essence",
-            "mysticalagriculture:supremium_essence",
-            "mysticalagriculture:fertilized_essence",
-            "mysticalagriculture:mystical_fertilizer",
-            "mysticalagriculture:watering_can",
-            "mysticalagriculture:inferium_watering_can",
-            "mysticalagriculture:prudentium_watering_can",
-            "mysticalagriculture:tertium_watering_can",
-            "mysticalagriculture:imperium_watering_can",
-            "mysticalagriculture:supremium_watering_can",
-            "mysticalagriculture:awakened_supremium_watering_can",
+            "essence_crops:inferium_essence",
+            "essence_crops:prudentium_essence",
+            "essence_crops:tertium_essence",
+            "essence_crops:imperium_essence",
+            "essence_crops:supremium_essence",
+            "essence_crops:fertilized_essence",
+            "essence_crops:mystical_fertilizer",
+            "essence_crops:watering_can",
+            "essence_crops:inferium_watering_can",
+            "essence_crops:prudentium_watering_can",
+            "essence_crops:tertium_watering_can",
+            "essence_crops:imperium_watering_can",
+            "essence_crops:supremium_watering_can",
+            "essence_crops:awakened_supremium_watering_can",
         ] {
             let key = registrar.item_key(farm_item);
             registrar.item_part(key, MysticalFarmTool);
         }
 
         // 5. Register Wand ItemPart (physical Infusion & Awakening Altar trigger).
-        let wand_key = registrar.item_key("mysticalagriculture:wand");
+        let wand_key = registrar.item_key("essence_crops:wand");
         registrar.item_part(wand_key, MysticalWandItem);
 
         // 6. Register Experience Droplet & Experience Capsule ItemPart.
         for xp_item in [
-            "mysticalagriculture:experience_droplet",
-            "mysticalagriculture:experience_capsule",
+            "essence_crops:experience_droplet",
+            "essence_crops:experience_capsule",
         ] {
             let key = registrar.item_key(xp_item);
             registrar.item_part(key, MysticalXpItem);
@@ -691,13 +691,13 @@ impl Hooks for Mod {
         _: &mut dyn ServerHost,
         event: &mut RegisterCommandsEvent<'_>,
     ) {
-        event.commands.push(Command::new("mysticalagriculture info"));
+        event.commands.push(Command::new("essence_crops info"));
         event
             .commands
-            .push(Command::new("mysticalagriculture recipes"));
+            .push(Command::new("essence_crops recipes"));
         event
             .commands
-            .push(Command::new("mysticalagriculture crops"));
+            .push(Command::new("essence_crops crops"));
     }
 
     fn run_mod_command(
@@ -706,13 +706,13 @@ impl Hooks for Mod {
         event: &mut RunModCommandEvent<'_>,
     ) -> Flow {
         let path = event.command.literals.as_slice();
-        if path.first().map(String::as_str) != Some("mysticalagriculture") {
+        if path.first().map(String::as_str) != Some("essence_crops") {
             return Flow::Continue;
         }
         match path.get(1).map(String::as_str) {
             Some("recipes") => {
                 let _ = host.commands().feedback(Text::literal(format!(
-                    "Mystical Agriculture {MOD_VERSION}: {} Infusion, {} Awakening, {} Reprocessor, {} Enchanter, {} Soul Extraction, {} Soulium Spawner, and 703 crafting/smelting/stonecutting recipes.",
+                    "Essence Crops {MOD_VERSION}: {} Infusion, {} Awakening, {} Reprocessor, {} Enchanter, {} Soul Extraction, {} Soulium Spawner, and 703 crafting/smelting/stonecutting recipes.",
                     INFUSION_RECIPES.len(),
                     AWAKENING_RECIPES.len(),
                     REPROCESSOR_RECIPES.len(),
@@ -724,14 +724,14 @@ impl Hooks for Mod {
             Some("crops") => {
                 let sample: Vec<&str> = CROPS.iter().take(12).map(|c| c.id).collect();
                 let _ = host.commands().feedback(Text::literal(format!(
-                    "Mystical Agriculture {MOD_VERSION}: {} mystical crops ({}, ...). Plant seeds on Farmland or Essence Farmland and right-click when mature!",
+                    "Essence Crops {MOD_VERSION}: {} mystical crops ({}, ...). Plant seeds on Farmland or Essence Farmland and right-click when mature!",
                     CROPS.len(),
                     sample.join(", "),
                 )));
             }
             _ => {
                 let _ = host.commands().feedback(Text::literal(format!(
-                    "Mystical Agriculture {MOD_VERSION} (Horizon WASM): {} static blocks, {} crop blocks, {} items, {} augments, {} functional stations.",
+                    "Essence Crops {MOD_VERSION} (Horizon WASM): {} static blocks, {} crop blocks, {} items, {} augments, {} functional stations.",
                     STATIC_BLOCKS.len(),
                     CROPS.len(),
                     PURE_ITEMS.len(),
@@ -817,7 +817,7 @@ fn handle_farm_item(
     // 3. Fertilized Essence / Mystical Fertilizer -> instant growth to age = 7 on mystical crops
     if matches!(
         item_id,
-        "mysticalagriculture:fertilized_essence" | "mysticalagriculture:mystical_fertilizer"
+        "essence_crops:fertilized_essence" | "essence_crops:mystical_fertilizer"
     ) {
         if crop_by_block(&clicked_block).is_some()
             && farming::advance_crop_age(host, level, pos, farming::MAX_CROP_AGE)
@@ -845,7 +845,7 @@ fn handle_farm_item(
                 let _ = player.tell(
                     host,
                     Text::literal(format!(
-                        "[Mystical Agriculture] Watered {watered} mystical crop(s) in {}x{} area.",
+                        "[Essence Crops] Watered {watered} mystical crop(s) in {}x{} area.",
                         radius * 2 + 1,
                         radius * 2 + 1
                     )),
@@ -862,7 +862,7 @@ impl MenuPart for MysticalMenu {
             return;
         }
         // On Tinkering Table, restrict slots 1..=2 to valid Augments
-        if event.menu == "mysticalagriculture:tinkering_table" && (event.slot == 1 || event.slot == 2)
+        if event.menu == "essence_crops:tinkering_table" && (event.slot == 1 || event.slot == 2)
         {
             let id = event.stack.item().id(host);
             if is_augment(&id) {
@@ -1027,7 +1027,7 @@ impl BlockEntityPart for MysticalStation {
         };
         let [ox, oy] = event.origin;
 
-        // Tier-themed top accent bar for each Mystical Agriculture station
+        // Tier-themed top accent bar for each Essence Crops station
         let accent = match def.block_id {
             "infusion_altar" => 0xFF748E00,   // Inferium / Prosperity Green
             "awakening_altar" => 0xFFDC2626,  // Awakened Supremium Crimson
@@ -1095,7 +1095,7 @@ impl BlockEntityPart for MysticalStation {
             return;
         };
         let bare = block_id
-            .strip_prefix("mysticalagriculture:")
+            .strip_prefix("essence_crops:")
             .unwrap_or(&block_id);
 
         match bare {

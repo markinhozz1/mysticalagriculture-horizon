@@ -1,0 +1,8 @@
+{
+  "parent": "block/slab",
+  "textures": {
+    "bottom": "essence_crops:block/soulstone_bricks",
+    "top": "essence_crops:block/soulstone_bricks",
+    "side": "essence_crops:block/soulstone_bricks"
+  }
+}

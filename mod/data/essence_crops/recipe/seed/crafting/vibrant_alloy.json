@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MEM",
+    "ESE",
+    "MEM"
+  ],
+  "key": {
+    "E": "essence_crops:supremium_essence",
+    "M": "minecraft:ender_pearl",
+    "S": "essence_crops:prosperity_seed_base"
+  },
+  "result": {
+    "id": "essence_crops:vibrant_alloy_seeds",
+    "count": 1
+  }
+}

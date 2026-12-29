@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "EFE",
+    "FEF",
+    "EFE"
+  ],
+  "key": {
+    "E": "essence_crops:prismarine_essence",
+    "F": "essence_crops:fish_essence"
+  },
+  "result": {
+    "id": "minecraft:nautilus_shell",
+    "count": 1
+  }
+}

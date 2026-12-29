@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MEM",
+    "ESE",
+    "MEM"
+  ],
+  "key": {
+    "E": "essence_crops:tertium_essence",
+    "M": "minecraft:quartz",
+    "S": "essence_crops:prosperity_seed_base"
+  },
+  "result": {
+    "id": "essence_crops:nether_quartz_seeds",
+    "count": 1
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": "essence_crops:soulstone_bricks"
+  },
+  "result": {
+    "id": "essence_crops:soulstone_bricks_stairs",
+    "count": 4
+  }
+}

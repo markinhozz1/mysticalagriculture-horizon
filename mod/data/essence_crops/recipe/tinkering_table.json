@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SSS",
+    "DSD",
+    "SSS"
+  ],
+  "key": {
+    "S": "minecraft:stone",
+    "D": "essence_crops:soulium_dust"
+  },
+  "result": {
+    "id": "essence_crops:tinkering_table",
+    "count": 1
+  }
+}

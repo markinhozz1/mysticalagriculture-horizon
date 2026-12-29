@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " # ",
+    "#I#",
+    " # "
+  ],
+  "key": {
+    "#": "essence_crops:prosperity_shard",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "essence_crops:prosperity_ingot",
+    "count": 1
+  }
+}

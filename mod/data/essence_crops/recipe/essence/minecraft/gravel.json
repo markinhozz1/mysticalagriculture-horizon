@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "EF ",
+    "FE ",
+    "   "
+  ],
+  "key": {
+    "E": "essence_crops:dirt_essence",
+    "F": "essence_crops:stone_essence"
+  },
+  "result": {
+    "id": "minecraft:gravel",
+    "count": 16
+  }
+}

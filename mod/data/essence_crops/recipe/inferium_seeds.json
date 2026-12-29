@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "EEE",
+    "ESE",
+    "EEE"
+  ],
+  "key": {
+    "E": "essence_crops:inferium_essence",
+    "S": "minecraft:wheat_seeds"
+  },
+  "result": {
+    "id": "essence_crops:inferium_seeds",
+    "count": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " E ",
+    "EGE",
+    " E "
+  ],
+  "key": {
+    "E": "essence_crops:wither_skeleton_essence",
+    "G": "essence_crops:soul_glass"
+  },
+  "result": {
+    "id": "essence_crops:witherproof_glass",
+    "count": 1
+  }
+}

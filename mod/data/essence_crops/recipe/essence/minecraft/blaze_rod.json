@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "EEE",
+    "E E",
+    "EEE"
+  ],
+  "key": {
+    "E": "essence_crops:blaze_essence"
+  },
+  "result": {
+    "id": "minecraft:blaze_rod",
+    "count": 6
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "  E",
+    " S ",
+    "R  "
+  ],
+  "key": {
+    "S": "minecraft:stick",
+    "R": "minecraft:stone",
+    "E": "essence_crops:inferium_essence"
+  },
+  "result": {
+    "id": "essence_crops:wand",
+    "count": 1
+  }
+}

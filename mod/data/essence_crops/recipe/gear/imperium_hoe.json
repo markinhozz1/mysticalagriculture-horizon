@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " G ",
+    "ISI",
+    " G "
+  ],
+  "key": {
+    "G": "essence_crops:imperium_gemstone",
+    "I": "essence_crops:imperium_ingot",
+    "S": "essence_crops:tertium_hoe"
+  },
+  "result": {
+    "id": "essence_crops:imperium_hoe",
+    "count": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MEM",
+    "ESE",
+    "MEM"
+  ],
+  "key": {
+    "E": "essence_crops:imperium_essence",
+    "M": "minecraft:redstone_block",
+    "S": "essence_crops:prosperity_seed_base"
+  },
+  "result": {
+    "id": "essence_crops:ruby_seeds",
+    "count": 1
+  }
+}

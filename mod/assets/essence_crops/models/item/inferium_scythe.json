@@ -1,0 +1,6 @@
+{
+  "parent": "item/handheld",
+  "textures": {
+    "layer0": "essence_crops:item/gear/inferium_scythe"
+  }
+}

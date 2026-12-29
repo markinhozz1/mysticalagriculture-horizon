@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "EEE",
+    "E E",
+    "EEE"
+  ],
+  "key": {
+    "E": "essence_crops:quartz_enriched_iron_essence"
+  },
+  "result": {
+    "id": "minecraft:smooth_quartz",
+    "count": 4
+  }
+}

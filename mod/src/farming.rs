@@ -1,4 +1,4 @@
-//! Mystical Agriculture farming mechanics for Horizon (`api = "0.2"`):
+//! Essence Crops farming mechanics for Horizon (`api = "0.2"`):
 //! - Real `age` `0..=7` crop state reads & transitions (`crop_age_state`, `read_crop_age`, `advance_crop_age`)
 //! - Growth Accelerator vertical scan (up to 60 blocks below) & Essence Farmland boost in `random_tick`
 //! - Mature-only right-click crop harvesting with farmland tier bonuses & visual reset to `age = 0`
@@ -48,18 +48,18 @@ pub struct DropKeys {
 impl DropKeys {
     /// Resolve all ore and crop drop keys during `Hooks::register`.
     pub fn resolve(registrar: &mut dyn Registrar) -> Self {
-        let inferium_ore = registrar.block_key("mysticalagriculture:inferium_ore");
+        let inferium_ore = registrar.block_key("essence_crops:inferium_ore");
         let deepslate_inferium_ore =
-            registrar.block_key("mysticalagriculture:deepslate_inferium_ore");
-        let prosperity_ore = registrar.block_key("mysticalagriculture:prosperity_ore");
+            registrar.block_key("essence_crops:deepslate_inferium_ore");
+        let prosperity_ore = registrar.block_key("essence_crops:prosperity_ore");
         let deepslate_prosperity_ore =
-            registrar.block_key("mysticalagriculture:deepslate_prosperity_ore");
-        let soulium_ore = registrar.block_key("mysticalagriculture:soulium_ore");
+            registrar.block_key("essence_crops:deepslate_prosperity_ore");
+        let soulium_ore = registrar.block_key("essence_crops:soulium_ore");
 
-        let inferium_essence = registrar.item_key("mysticalagriculture:inferium_essence");
-        let prosperity_shard = registrar.item_key("mysticalagriculture:prosperity_shard");
-        let soulium_dust = registrar.item_key("mysticalagriculture:soulium_dust");
-        let fertilized_essence = registrar.item_key("mysticalagriculture:fertilized_essence");
+        let inferium_essence = registrar.item_key("essence_crops:inferium_essence");
+        let prosperity_shard = registrar.item_key("essence_crops:prosperity_shard");
+        let soulium_dust = registrar.item_key("essence_crops:soulium_dust");
+        let fertilized_essence = registrar.item_key("essence_crops:fertilized_essence");
 
         let crops = CROPS
             .iter()
@@ -383,7 +383,7 @@ pub fn harvest_mature_crop(
             }
         }
     } else if roll < (seed_chance_pct as u64 + 10) {
-        if let Some(fkey) = lookup_item_key(host, "mysticalagriculture:fertilized_essence") {
+        if let Some(fkey) = lookup_item_key(host, "essence_crops:fertilized_essence") {
             if let Some(fstack) = ItemStack::new(fkey, 1) {
                 let _ = player.give_stack(host, fstack);
             }
@@ -403,7 +403,7 @@ pub fn harvest_mature_crop(
     true
 }
 
-/// Custom `Hooks::block_drops` handler for Mystical Agriculture ores and crops.
+/// Custom `Hooks::block_drops` handler for Essence Crops ores and crops.
 ///
 /// - Ores (`inferium_ore`, `deepslate_inferium_ore`, `prosperity_ore`, `deepslate_prosperity_ore`,
 ///   `soulium_ore`): drops 1..=2 of the matching essence/shard/dust scaled by Fortune, or leaves
@@ -427,7 +427,7 @@ pub fn handle_block_drops(
     let silk_touch = enchantment_level(event.tool, "minecraft:silk_touch") > 0;
     let fortune = enchantment_level(event.tool, "minecraft:fortune");
 
-    // 1. Custom Mystical Agriculture ores
+    // 1. Custom Essence Crops ores
     let ore_drop_item = if broken_block == keys.inferium_ore
         || broken_block == keys.deepslate_inferium_ore
     {
@@ -467,7 +467,7 @@ pub fn handle_block_drops(
         return Flow::Continue;
     }
 
-    // 2. Custom Mystical Agriculture crops (`<crop>_crop`)
+    // 2. Custom Essence Crops crops (`<crop>_crop`)
     if let Some(crop) = keys.crops.iter().find(|c| c.crop_block == broken_block) {
         // Strip inherited `minecraft:wheat` template drops so only mystical drops spawn.
         event.drops.clear();

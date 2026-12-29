@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " S ",
+    "SBS",
+    " S "
+  ],
+  "key": {
+    "S": "essence_crops:soul_dust",
+    "B": "minecraft:bone_block"
+  },
+  "result": {
+    "id": "essence_crops:blank_skull",
+    "count": 4
+  }
+}

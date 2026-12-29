@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " E ",
+    "F F",
+    " E "
+  ],
+  "key": {
+    "E": "essence_crops:fire_essence",
+    "F": "essence_crops:dirt_essence"
+  },
+  "result": {
+    "id": "minecraft:red_sand",
+    "count": 16
+  }
+}

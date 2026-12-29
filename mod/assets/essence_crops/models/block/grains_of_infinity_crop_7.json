@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/crop",
+  "render_type": "cutout",
+  "textures": {
+    "crop": "essence_crops:block/crop/grains_of_infinity_crop_7"
+  }
+}

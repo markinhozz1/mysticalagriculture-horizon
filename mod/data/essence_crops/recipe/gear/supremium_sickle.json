@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " G ",
+    "ISI",
+    " G "
+  ],
+  "key": {
+    "G": "essence_crops:supremium_gemstone",
+    "I": "essence_crops:supremium_ingot",
+    "S": "essence_crops:imperium_sickle"
+  },
+  "result": {
+    "id": "essence_crops:supremium_sickle",
+    "count": 1
+  }
+}

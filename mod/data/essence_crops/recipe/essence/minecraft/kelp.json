@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "EWE",
+    "   ",
+    "   "
+  ],
+  "key": {
+    "E": "essence_crops:nature_essence",
+    "W": "essence_crops:water_essence"
+  },
+  "result": {
+    "id": "minecraft:kelp",
+    "count": 8
+  }
+}

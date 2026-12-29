@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ENE",
+    "   ",
+    "   "
+  ],
+  "key": {
+    "E": "essence_crops:end_essence",
+    "N": "essence_crops:nature_essence"
+  },
+  "result": {
+    "id": "minecraft:chorus_fruit",
+    "count": 8
+  }
+}

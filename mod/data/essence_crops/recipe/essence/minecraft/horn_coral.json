@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " E ",
+    "EDE",
+    " E "
+  ],
+  "key": {
+    "E": "essence_crops:coral_essence",
+    "D": "minecraft:yellow_dye"
+  },
+  "result": {
+    "id": "minecraft:horn_coral",
+    "count": 8
+  }
+}

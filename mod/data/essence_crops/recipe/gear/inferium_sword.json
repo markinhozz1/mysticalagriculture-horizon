@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " G ",
+    "ISI",
+    " G "
+  ],
+  "key": {
+    "G": "essence_crops:inferium_gemstone",
+    "I": "essence_crops:inferium_ingot",
+    "S": "minecraft:diamond_sword"
+  },
+  "result": {
+    "id": "essence_crops:inferium_sword",
+    "count": 1
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "essence_crops:item/imperium_crossbow",
+  "textures": {
+    "layer0": "essence_crops:item/gear/imperium_crossbow_pulling_1"
+  }
+}

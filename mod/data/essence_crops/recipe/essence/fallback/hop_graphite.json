@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "EEE",
+    "E E",
+    "EEE"
+  ],
+  "key": {
+    "E": "essence_crops:hop_graphite_essence"
+  },
+  "result": {
+    "id": "minecraft:coal_block",
+    "count": 4
+  }
+}

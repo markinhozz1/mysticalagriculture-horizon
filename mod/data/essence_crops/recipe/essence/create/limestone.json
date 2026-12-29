@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "EEE",
+    "E E",
+    "EEE"
+  ],
+  "key": {
+    "E": "essence_crops:limestone_essence"
+  },
+  "result": {
+    "id": "create:limestone",
+    "count": 16
+  }
+}

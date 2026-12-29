@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ISI",
+    "WBW",
+    "ISI"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "S": "essence_crops:soulium_ingot",
+    "W": "minecraft:wither_skeleton_skull",
+    "B": "essence_crops:machine_frame"
+  },
+  "result": {
+    "id": "essence_crops:soulium_spawner",
+    "count": 1
+  }
+}

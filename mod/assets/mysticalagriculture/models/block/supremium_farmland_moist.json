@@ -1,8 +1,0 @@
-{
-  "parent": "mysticalagriculture:block/supremium_farmland",
-  "textures": {
-    "particle": "mysticalagriculture:block/supremium_farmland_side",
-    "dirt": "mysticalagriculture:block/supremium_farmland_side",
-    "top": "mysticalagriculture:block/supremium_farmland_top_moist"
-  }
-}

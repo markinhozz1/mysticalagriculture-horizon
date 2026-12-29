@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " E ",
+    " N ",
+    " E "
+  ],
+  "key": {
+    "E": "essence_crops:wood_essence",
+    "N": "essence_crops:nether_essence"
+  },
+  "result": {
+    "id": "minecraft:warped_stem",
+    "count": 12
+  }
+}

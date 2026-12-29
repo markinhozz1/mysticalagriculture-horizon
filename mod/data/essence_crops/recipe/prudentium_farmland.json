@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "essence_crops:prudentium_essence",
+    "minecraft:farmland"
+  ],
+  "result": {
+    "id": "essence_crops:prudentium_farmland",
+    "count": 1
+  }
+}

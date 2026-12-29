@@ -1,8 +1,0 @@
-{
-  "parent": "mysticalagriculture:block/imperium_farmland",
-  "textures": {
-    "particle": "mysticalagriculture:block/imperium_farmland_side",
-    "dirt": "mysticalagriculture:block/imperium_farmland_side",
-    "top": "mysticalagriculture:block/imperium_farmland_top_moist"
-  }
-}

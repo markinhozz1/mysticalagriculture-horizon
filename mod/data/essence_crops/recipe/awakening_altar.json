@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GCG",
+    " S ",
+    "SSS"
+  ],
+  "key": {
+    "S": "essence_crops:soulstone",
+    "C": "minecraft:orange_wool",
+    "G": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "essence_crops:awakening_altar",
+    "count": 1
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": "essence_crops:soulstone"
+  },
+  "result": {
+    "id": "essence_crops:soulstone_slab",
+    "count": 6
+  }
+}

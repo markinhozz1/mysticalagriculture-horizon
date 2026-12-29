@@ -1,4 +1,4 @@
-//! Physical multiblock support for the Mystical Agriculture Infusion Altar and Awakening Altar.
+//! Physical multiblock support for the Essence Crops Infusion Altar and Awakening Altar.
 //!
 //! Provides:
 //! - Per-world persistent storage (`host.world_data_files()`) mapping pedestal/vessel `[i32; 3]`
@@ -8,7 +8,7 @@
 //!   or `essence_vessel` inserts 1 item (or up to 40 elemental essence for `essence_vessel`) from
 //!   the player's main hand, or extracts the stored item when clicking with an empty hand.
 //! - [`trigger_physical_altar`]: right-clicking `infusion_altar` or `awakening_altar` with
-//!   `mysticalagriculture:wand` scans the authentic 3-block radius ring of pedestals/vessels,
+//!   `essence_crops:wand` scans the authentic 3-block radius ring of pedestals/vessels,
 //!   matches against `mysticalagriculture_core::{find_infusion_recipe, find_awakening_recipe}`
 //!   using the center item from the altar's slot 0 (or player's offhand), consumes inputs,
 //!   persists state, and awards the crafted output.
@@ -21,13 +21,13 @@ use mysticalagriculture_core::{find_awakening_recipe, find_infusion_recipe};
 use std::collections::BTreeMap;
 use std::sync::Mutex;
 
-/// World-scoped persistence file under `<save>/horizon-mod-data/mysticalagriculture/`.
+/// World-scoped persistence file under `<save>/horizon-mod-data/essence_crops/`.
 const STORE_FILE: &str = "altar_pedestals.tsv";
 
-/// Maximum elemental essence stored in a single `mysticalagriculture:essence_vessel`.
+/// Maximum elemental essence stored in a single `essence_crops:essence_vessel`.
 pub const ESSENCE_VESSEL_CAPACITY: u32 = 40;
 
-/// Authentic Mystical Agriculture 8-pedestal ring offsets around an Infusion Altar (radius 3).
+/// Authentic Essence Crops 8-pedestal ring offsets around an Infusion Altar (radius 3).
 pub const INFUSION_PEDESTAL_OFFSETS: [[i32; 3]; 8] = [
     [0, 0, -3],  // N
     [2, 0, -2],  // NE
@@ -39,7 +39,7 @@ pub const INFUSION_PEDESTAL_OFFSETS: [[i32; 3]; 8] = [
     [-2, 0, -2], // NW
 ];
 
-/// Authentic Mystical Agriculture diagonal offsets for the 4 Awakening Pedestals.
+/// Authentic Essence Crops diagonal offsets for the 4 Awakening Pedestals.
 pub const AWAKENING_PEDESTAL_OFFSETS: [[i32; 3]; 4] = [
     [2, 0, -2],  // NE
     [2, 0, 2],   // SE
@@ -47,7 +47,7 @@ pub const AWAKENING_PEDESTAL_OFFSETS: [[i32; 3]; 4] = [
     [-2, 0, -2], // NW
 ];
 
-/// Authentic Mystical Agriculture cardinal offsets for the 4 Essence Vessels.
+/// Authentic Essence Crops cardinal offsets for the 4 Essence Vessels.
 pub const ESSENCE_VESSEL_OFFSETS: [[i32; 3]; 4] = [
     [0, 0, -3], // N
     [3, 0, 0],  // E
@@ -180,7 +180,7 @@ pub fn sync_loaded_displays(host: &mut dyn ServerHost, level: LevelRef) {
     }
 }
 
-/// Flush pending pedestal/vessel state to `<save>/horizon-mod-data/mysticalagriculture/altar_pedestals.tsv`.
+/// Flush pending pedestal/vessel state to `<save>/horizon-mod-data/essence_crops/altar_pedestals.tsv`.
 pub fn flush_dirty(host: &mut dyn ServerHost) {
     let payload = with_store(|s| {
         if !s.dirty {
@@ -220,7 +220,7 @@ pub fn on_world_lifecycle(host: &mut dyn ServerHost, phase: WorldPhase) {
 /// Returns `true` if `block_id` is an `infusion_pedestal`, `awakening_pedestal`, or `essence_vessel`.
 pub fn is_pedestal_or_vessel_block(block_id: &str) -> bool {
     matches!(
-        block_id.strip_prefix("mysticalagriculture:").unwrap_or(block_id),
+        block_id.strip_prefix("essence_crops:").unwrap_or(block_id),
         "infusion_pedestal" | "awakening_pedestal" | "essence_vessel"
     )
 }
@@ -228,7 +228,7 @@ pub fn is_pedestal_or_vessel_block(block_id: &str) -> bool {
 /// Returns `true` if `block_id` is an `infusion_altar` or `awakening_altar`.
 pub fn is_physical_altar_block(block_id: &str) -> bool {
     matches!(
-        block_id.strip_prefix("mysticalagriculture:").unwrap_or(block_id),
+        block_id.strip_prefix("essence_crops:").unwrap_or(block_id),
         "infusion_altar" | "awakening_altar"
     )
 }
@@ -237,10 +237,10 @@ pub fn is_physical_altar_block(block_id: &str) -> bool {
 pub fn is_elemental_essence(item_id: &str) -> bool {
     matches!(
         item_id,
-        "mysticalagriculture:air_essence"
-            | "mysticalagriculture:earth_essence"
-            | "mysticalagriculture:water_essence"
-            | "mysticalagriculture:fire_essence"
+        "essence_crops:air_essence"
+            | "essence_crops:earth_essence"
+            | "essence_crops:water_essence"
+            | "essence_crops:fire_essence"
     )
 }
 
@@ -341,7 +341,7 @@ pub fn interact_pedestal_or_vessel(
         return;
     };
     let bare_block = block_id
-        .strip_prefix("mysticalagriculture:")
+        .strip_prefix("essence_crops:")
         .unwrap_or(&block_id);
     let block_label = match bare_block {
         "infusion_pedestal" => "Infusion Pedestal",
@@ -379,7 +379,7 @@ pub fn interact_pedestal_or_vessel(
             let _ = player.tell(
                 host,
                 Text::literal(format!(
-                    "[Mystical Agriculture] Extracted {count}x {} from {block_label}.",
+                    "[Essence Crops] Extracted {count}x {} from {block_label}.",
                     short_name(&item_id)
                 )),
             );
@@ -387,7 +387,7 @@ pub fn interact_pedestal_or_vessel(
             crate::pedestal_display::sync_pedestal_display(host, level, pos, None);
             let _ = player.tell(
                 host,
-                Text::literal(format!("[Mystical Agriculture] {block_label} is empty.")),
+                Text::literal(format!("[Essence Crops] {block_label} is empty.")),
             );
         }
         return;
@@ -401,7 +401,7 @@ pub fn interact_pedestal_or_vessel(
             let _ = player.tell(
                 host,
                 Text::literal(
-                    "[Mystical Agriculture] Essence Vessel only accepts Air, Earth, Water, or Fire Essence (up to 40).",
+                    "[Essence Crops] Essence Vessel only accepts Air, Earth, Water, or Fire Essence (up to 40).",
                 ),
             );
             return;
@@ -413,7 +413,7 @@ pub fn interact_pedestal_or_vessel(
                 let _ = player.tell(
                     host,
                     Text::literal(format!(
-                        "[Mystical Agriculture] Essence Vessel already holds {cur_cnt}x {}. Right-click with an empty hand to extract.",
+                        "[Essence Crops] Essence Vessel already holds {cur_cnt}x {}. Right-click with an empty hand to extract.",
                         short_name(cur_id)
                     )),
                 );
@@ -428,7 +428,7 @@ pub fn interact_pedestal_or_vessel(
             let _ = player.tell(
                 host,
                 Text::literal(format!(
-                    "[Mystical Agriculture] Essence Vessel is full ({ESSENCE_VESSEL_CAPACITY}/{ESSENCE_VESSEL_CAPACITY} {}).",
+                    "[Essence Crops] Essence Vessel is full ({ESSENCE_VESSEL_CAPACITY}/{ESSENCE_VESSEL_CAPACITY} {}).",
                     short_name(&held_id)
                 )),
             );
@@ -453,7 +453,7 @@ pub fn interact_pedestal_or_vessel(
         let _ = player.tell(
             host,
             Text::literal(format!(
-                "[Mystical Agriculture] Inserted {to_insert}x {} into Essence Vessel ({new_count}/{ESSENCE_VESSEL_CAPACITY}).",
+                "[Essence Crops] Inserted {to_insert}x {} into Essence Vessel ({new_count}/{ESSENCE_VESSEL_CAPACITY}).",
                 short_name(&held_id)
             )),
         );
@@ -462,7 +462,7 @@ pub fn interact_pedestal_or_vessel(
             let _ = player.tell(
                 host,
                 Text::literal(format!(
-                    "[Mystical Agriculture] {block_label} already holds {cur_cnt}x {}. Right-click with an empty hand to extract.",
+                    "[Essence Crops] {block_label} already holds {cur_cnt}x {}. Right-click with an empty hand to extract.",
                     short_name(&cur_id)
                 )),
             );
@@ -485,7 +485,7 @@ pub fn interact_pedestal_or_vessel(
         let _ = player.tell(
             host,
             Text::literal(format!(
-                "[Mystical Agriculture] Placed {} on {block_label}.",
+                "[Essence Crops] Placed {} on {block_label}.",
                 short_name(&held_id)
             )),
         );
@@ -580,7 +580,7 @@ fn consume_center_item(
 }
 
 /// Trigger a physical Infusion Altar or Awakening Altar ritual (invoked when clicking an altar
-/// with `mysticalagriculture:wand`).
+/// with `essence_crops:wand`).
 pub fn trigger_physical_altar(
     host: &mut dyn ServerHost,
     level: LevelRef,
@@ -593,7 +593,7 @@ pub fn trigger_physical_altar(
         return;
     };
     let bare_block = block_id
-        .strip_prefix("mysticalagriculture:")
+        .strip_prefix("essence_crops:")
         .unwrap_or(&block_id);
     if !matches!(bare_block, "infusion_altar" | "awakening_altar") {
         return;
@@ -607,7 +607,7 @@ pub fn trigger_physical_altar(
         let _ = player.tell(
             host,
             Text::literal(
-                "[Mystical Agriculture] Place the center item in the Altar's center slot (slot 0) or hold it in your offhand, then activate with the Wand.",
+                "[Essence Crops] Place the center item in the Altar's center slot (slot 0) or hold it in your offhand, then activate with the Wand.",
             ),
         );
         return;
@@ -633,7 +633,7 @@ fn trigger_infusion(
     for [dx, dy, dz] in INFUSION_PEDESTAL_OFFSETS {
         let p = [altar_pos[0] + dx, altar_pos[1] + dy, altar_pos[2] + dz];
         let is_pedestal = block_id_at(host, level, p)
-            .map(|b| b == "mysticalagriculture:infusion_pedestal")
+            .map(|b| b == "essence_crops:infusion_pedestal")
             .unwrap_or(false);
         if !is_pedestal {
             continue;
@@ -651,7 +651,7 @@ fn trigger_infusion(
         let _ = player.tell(
             host,
             Text::literal(format!(
-                "[Mystical Agriculture] No matching Infusion recipe (center: {}, {}/{found_pedestals} pedestals filled).",
+                "[Essence Crops] No matching Infusion recipe (center: {}, {}/{found_pedestals} pedestals filled).",
                 short_name(center.item_id()),
                 filled.len()
             )),
@@ -662,7 +662,7 @@ fn trigger_infusion(
     if !consume_center_item(host, level, player, altar_pos, center) {
         let _ = player.tell(
             host,
-            Text::literal("[Mystical Agriculture] Failed to consume the center item."),
+            Text::literal("[Essence Crops] Failed to consume the center item."),
         );
         return;
     }
@@ -698,7 +698,7 @@ fn trigger_infusion(
     let _ = player.tell(
         host,
         Text::literal(format!(
-            "[Mystical Agriculture] Infusion complete! Crafted {}x {}.",
+            "[Essence Crops] Infusion complete! Crafted {}x {}.",
             recipe.count,
             short_name(recipe.output)
         )),
@@ -724,14 +724,14 @@ fn trigger_awakening(
         let Some(bid) = block_id_at(host, level, p) else {
             continue;
         };
-        if bid == "mysticalagriculture:awakening_pedestal" {
+        if bid == "essence_crops:awakening_pedestal" {
             found_pedestals += 1;
             if let Some((item_id, count)) = with_store(|s| s.entries.get(&p).cloned()) {
                 if count > 0 {
                     pedestals.push((p, item_id));
                 }
             }
-        } else if bid == "mysticalagriculture:essence_vessel" {
+        } else if bid == "essence_crops:essence_vessel" {
             found_vessels += 1;
             if let Some((item_id, count)) = with_store(|s| s.entries.get(&p).cloned()) {
                 if count > 0 {
@@ -751,7 +751,7 @@ fn trigger_awakening(
         let _ = player.tell(
             host,
             Text::literal(format!(
-                "[Mystical Agriculture] No matching Awakening recipe (center: {}, {}/{found_pedestals} pedestals, {}/{found_vessels} vessels filled).",
+                "[Essence Crops] No matching Awakening recipe (center: {}, {}/{found_pedestals} pedestals, {}/{found_vessels} vessels filled).",
                 short_name(center.item_id()),
                 pedestals.len(),
                 vessels.len()
@@ -763,7 +763,7 @@ fn trigger_awakening(
     if !consume_center_item(host, level, player, altar_pos, center) {
         let _ = player.tell(
             host,
-            Text::literal("[Mystical Agriculture] Failed to consume the center item."),
+            Text::literal("[Essence Crops] Failed to consume the center item."),
         );
         return;
     }
@@ -820,7 +820,7 @@ fn trigger_awakening(
     let _ = player.tell(
         host,
         Text::literal(format!(
-            "[Mystical Agriculture] Awakening complete! Crafted {}x {}.",
+            "[Essence Crops] Awakening complete! Crafted {}x {}.",
             recipe.count,
             short_name(recipe.output)
         )),

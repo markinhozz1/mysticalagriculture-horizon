@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "essence_crops:inferium_essence",
+    "minecraft:farmland"
+  ],
+  "result": {
+    "id": "essence_crops:inferium_farmland",
+    "count": 1
+  }
+}

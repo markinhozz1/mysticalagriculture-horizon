@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " E ",
+    "EBE",
+    " E "
+  ],
+  "key": {
+    "E": "essence_crops:slime_essence",
+    "B": "essence_crops:blaze_essence"
+  },
+  "result": {
+    "id": "minecraft:magma_cream",
+    "count": 6
+  }
+}

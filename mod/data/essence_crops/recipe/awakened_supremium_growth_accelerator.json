@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ESE",
+    "SDS",
+    "ESE"
+  ],
+  "key": {
+    "E": "essence_crops:awakened_supremium_essence",
+    "S": "minecraft:stone",
+    "D": "essence_crops:awakened_supremium_gemstone"
+  },
+  "result": {
+    "id": "essence_crops:awakened_supremium_growth_accelerator",
+    "count": 3
+  }
+}

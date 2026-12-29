@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GEF",
+    "ESE",
+    "FEG"
+  ],
+  "key": {
+    "E": "essence_crops:diamond_essence",
+    "F": "essence_crops:prismarine_essence",
+    "G": "essence_crops:squid_essence",
+    "S": "minecraft:nautilus_shell"
+  },
+  "result": {
+    "id": "minecraft:heart_of_the_sea",
+    "count": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "   ",
+    "EFE",
+    "   "
+  ],
+  "key": {
+    "E": "essence_crops:nature_essence",
+    "F": "essence_crops:nether_essence"
+  },
+  "result": {
+    "id": "minecraft:crimson_fungus",
+    "count": 4
+  }
+}

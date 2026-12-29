@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " # ",
+    "#X#",
+    " # "
+  ],
+  "key": {
+    "#": "essence_crops:prudentium_essence",
+    "X": [
+      "essence_crops:infusion_crystal",
+      "essence_crops:master_infusion_crystal"
+    ]
+  },
+  "result": {
+    "id": "essence_crops:tertium_essence",
+    "count": 1
+  }
+}

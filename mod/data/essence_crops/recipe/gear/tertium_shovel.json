@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " G ",
+    "ISI",
+    " G "
+  ],
+  "key": {
+    "G": "essence_crops:tertium_gemstone",
+    "I": "essence_crops:tertium_ingot",
+    "S": "essence_crops:prudentium_shovel"
+  },
+  "result": {
+    "id": "essence_crops:tertium_shovel",
+    "count": 1
+  }
+}

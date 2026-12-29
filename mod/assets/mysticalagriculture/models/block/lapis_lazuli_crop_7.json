@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/crop",
-  "render_type": "cutout",
-  "textures": {
-    "crop": "mysticalagriculture:block/crop/lapis_lazuli_crop_7"
-  }
-}

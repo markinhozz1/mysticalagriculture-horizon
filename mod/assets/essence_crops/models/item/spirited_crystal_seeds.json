@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "essence_crops:item/seeds/spirited_crystal_seeds"
+  }
+}

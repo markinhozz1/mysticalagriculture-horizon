@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "  E",
+    "  F",
+    "  E"
+  ],
+  "key": {
+    "E": "essence_crops:wood_essence",
+    "F": "essence_crops:nature_essence"
+  },
+  "result": {
+    "id": "minecraft:dark_oak_sapling",
+    "count": 8
+  }
+}

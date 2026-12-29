@@ -1,0 +1,6 @@
+{
+  "parent": "essence_crops:item/prudentium_crossbow",
+  "textures": {
+    "layer0": "essence_crops:item/gear/prudentium_crossbow_arrow"
+  }
+}

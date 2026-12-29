@@ -1,9 +1,9 @@
 [package]
-name = "mysticalagriculture"
+name = "essence_crops"
 version = "8.0.30"
 edition = "2024"
 publish = false
-description = "Grow your resources! Essence crops, Infusion & Awakening Altars, Growth Accelerators, and mystical gear."
+description = "Grow your resources! 136 essence crops, Infusion & Awakening Altars, 55 augments, and mystical gear."
 
 [package.metadata.horizon]
 sdk = "7ec3f5b46c2cd06bff377e8080bffef3e7edff19"

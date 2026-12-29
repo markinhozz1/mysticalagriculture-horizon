@@ -6,25 +6,25 @@
 
 use mod_api::{Compound, Identifier, ItemStack, ServerHost, Tag, Text};
 
-/// XP points granted by consuming one `mysticalagriculture:experience_droplet`.
+/// XP points granted by consuming one `essence_crops:experience_droplet`.
 pub const EXPERIENCE_DROPLET_XP: u32 = 10;
 
-/// Maximum XP points stored in a single `mysticalagriculture:experience_capsule`.
+/// Maximum XP points stored in a single `essence_crops:experience_capsule`.
 pub const EXPERIENCE_CAPSULE_CAPACITY: i32 = 1200;
 
-/// Maximum durability of a standard `mysticalagriculture:infusion_crystal`.
-/// `mysticalagriculture:master_infusion_crystal` has infinite uses.
+/// Maximum durability of a standard `essence_crops:infusion_crystal`.
+/// `essence_crops:master_infusion_crystal` has infinite uses.
 pub const INFUSION_CRYSTAL_MAX_DAMAGE: u32 = 1000;
 
-/// Default maximum souls a `mysticalagriculture:soul_jar` can hold for a mob type.
+/// Default maximum souls a `essence_crops:soul_jar` can hold for a mob type.
 pub const DEFAULT_SOUL_JAR_CAPACITY: i32 = 10;
 
-const EXPERIENCE_DROPLET_ID: &str = "mysticalagriculture:experience_droplet";
-const EXPERIENCE_CAPSULE_ID: &str = "mysticalagriculture:experience_capsule";
-const SOULIUM_DAGGER_ID: &str = "mysticalagriculture:soulium_dagger";
-const SOUL_JAR_ID: &str = "mysticalagriculture:soul_jar";
-const INFUSION_CRYSTAL_ID: &str = "mysticalagriculture:infusion_crystal";
-const MASTER_INFUSION_CRYSTAL_ID: &str = "mysticalagriculture:master_infusion_crystal";
+const EXPERIENCE_DROPLET_ID: &str = "essence_crops:experience_droplet";
+const EXPERIENCE_CAPSULE_ID: &str = "essence_crops:experience_capsule";
+const SOULIUM_DAGGER_ID: &str = "essence_crops:soulium_dagger";
+const SOUL_JAR_ID: &str = "essence_crops:soul_jar";
+const INFUSION_CRYSTAL_ID: &str = "essence_crops:infusion_crystal";
+const MASTER_INFUSION_CRYSTAL_ID: &str = "essence_crops:master_infusion_crystal";
 const OFFHAND_SLOT: u32 = 40;
 
 // ---------------------------------------------------------------------------
@@ -75,7 +75,7 @@ fn read_nbt_string(compound: &Compound, key: &str) -> Option<String> {
 
 fn bare_ma_id(item_id: &str) -> &str {
     item_id
-        .strip_prefix("mysticalagriculture:")
+        .strip_prefix("essence_crops:")
         .unwrap_or(item_id)
 }
 
@@ -185,8 +185,8 @@ pub fn capsule_stored_xp(stack: &ItemStack) -> i32 {
         .clamp(0, EXPERIENCE_CAPSULE_CAPACITY)
 }
 
-/// Handle right-clicking `mysticalagriculture:experience_droplet` or
-/// `mysticalagriculture:experience_capsule`.
+/// Handle right-clicking `essence_crops:experience_droplet` or
+/// `essence_crops:experience_capsule`.
 ///
 /// - **Experience Droplet**: consumes 1 droplet (unless player has infinite
 ///   materials / creative mode) and grants [`EXPERIENCE_DROPLET_XP`] XP points.
@@ -325,7 +325,7 @@ fn handle_use_experience_capsule(host: &mut dyn ServerHost, player_uuid: u128) -
 // 3. Soulium Dagger + Soul Jar
 // ---------------------------------------------------------------------------
 
-/// Maximum souls a `mysticalagriculture:soul_jar` can hold for `mob_type`.
+/// Maximum souls a `essence_crops:soul_jar` can hold for `mob_type`.
 pub fn soul_jar_capacity(mob_type: &str) -> i32 {
     match mob_type {
         "minecraft:chicken"
@@ -343,7 +343,7 @@ pub fn soul_jar_capacity(mob_type: &str) -> i32 {
     }
 }
 
-/// Read `(mob_type, souls)` from a `mysticalagriculture:soul_jar` stack's
+/// Read `(mob_type, souls)` from a `essence_crops:soul_jar` stack's
 /// `minecraft:custom_data`.
 pub fn soul_jar_contents(stack: &ItemStack) -> (Option<String>, i32) {
     let data = read_custom_data(stack);
@@ -357,8 +357,8 @@ pub fn soul_jar_contents(stack: &ItemStack) -> (Option<String>, i32) {
 }
 
 /// Handle a mob kill by a player: if the killer is holding
-/// `mysticalagriculture:soulium_dagger`, finds a compatible (same `mob_type`
-/// and not full, or empty) `mysticalagriculture:soul_jar` in their inventory,
+/// `essence_crops:soulium_dagger`, finds a compatible (same `mob_type`
+/// and not full, or empty) `essence_crops:soul_jar` in their inventory,
 /// increments `souls` and sets `mob_type` in `minecraft:custom_data`, and
 /// notifies the player via `player.tell`.
 ///
@@ -446,7 +446,7 @@ pub fn handle_soulium_kill(
 // 4. Infusion Crystal Durability
 // ---------------------------------------------------------------------------
 
-/// Maximum damage (durability) of `mysticalagriculture:infusion_crystal` (1000).
+/// Maximum damage (durability) of `essence_crops:infusion_crystal` (1000).
 pub const fn infusion_crystal_max_damage() -> u32 {
     INFUSION_CRYSTAL_MAX_DAMAGE
 }
@@ -463,9 +463,9 @@ pub fn is_master_infusion_crystal(item_id: &str) -> bool {
 
 /// Apply `amount` points of durability damage to an Infusion Crystal stack.
 ///
-/// - `mysticalagriculture:master_infusion_crystal` is infinite and returned
+/// - `essence_crops:master_infusion_crystal` is infinite and returned
 ///   unchanged as `Some(stack)`.
-/// - `mysticalagriculture:infusion_crystal` increments damage up to its max
+/// - `essence_crops:infusion_crystal` increments damage up to its max
 ///   durability ([`INFUSION_CRYSTAL_MAX_DAMAGE`] = 1000), returning `None`
 ///   when broken.
 /// - Any other item is returned unchanged as `Some(stack)`.

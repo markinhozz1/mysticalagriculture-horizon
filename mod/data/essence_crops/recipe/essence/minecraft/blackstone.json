@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "EEE",
+    "EFE",
+    "EEE"
+  ],
+  "key": {
+    "E": "essence_crops:nether_essence",
+    "F": "essence_crops:stone_essence"
+  },
+  "result": {
+    "id": "minecraft:blackstone",
+    "count": 24
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "RC ",
+    "SD ",
+    "   "
+  ],
+  "key": {
+    "R": "essence_crops:blank_record",
+    "C": "essence_crops:stone_essence",
+    "S": "essence_crops:copper_essence",
+    "D": "essence_crops:diamond_essence"
+  },
+  "result": {
+    "id": "minecraft:music_disc_relic",
+    "count": 1
+  }
+}

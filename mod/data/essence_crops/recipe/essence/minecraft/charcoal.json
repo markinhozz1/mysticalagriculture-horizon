@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "EEE",
+    "ECE",
+    "EEE"
+  ],
+  "key": {
+    "E": "essence_crops:wood_essence",
+    "C": "essence_crops:coal_essence"
+  },
+  "result": {
+    "id": "minecraft:charcoal",
+    "count": 12
+  }
+}

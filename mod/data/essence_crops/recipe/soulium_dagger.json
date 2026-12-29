@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " D ",
+    "ISI",
+    " D "
+  ],
+  "key": {
+    "D": "essence_crops:soulium_dust",
+    "I": "essence_crops:soulium_ingot",
+    "S": "minecraft:golden_sword"
+  },
+  "result": {
+    "id": "essence_crops:soulium_dagger",
+    "count": 1
+  }
+}

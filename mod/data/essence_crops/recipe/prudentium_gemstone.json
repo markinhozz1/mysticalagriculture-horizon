@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "essence_crops:prosperity_gemstone",
+    "essence_crops:prudentium_essence",
+    "essence_crops:prudentium_essence"
+  ],
+  "result": {
+    "id": "essence_crops:prudentium_gemstone",
+    "count": 1
+  }
+}

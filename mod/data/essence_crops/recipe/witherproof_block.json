@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " E ",
+    "ESE",
+    " E "
+  ],
+  "key": {
+    "E": "essence_crops:wither_skeleton_essence",
+    "S": "essence_crops:soulstone"
+  },
+  "result": {
+    "id": "essence_crops:witherproof_block",
+    "count": 1
+  }
+}

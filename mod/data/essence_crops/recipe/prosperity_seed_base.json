@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " # ",
+    "#X#",
+    " # "
+  ],
+  "key": {
+    "#": "essence_crops:prosperity_shard",
+    "X": "minecraft:wheat_seeds"
+  },
+  "result": {
+    "id": "essence_crops:prosperity_seed_base",
+    "count": 1
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "essence_crops:block/soulstone_smooth_slab"
+    },
+    "type=top": {
+      "model": "essence_crops:block/soulstone_smooth_slab_top"
+    },
+    "type=double": {
+      "model": "essence_crops:block/soulstone_smooth_slab_double"
+    }
+  }
+}

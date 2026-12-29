@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "essence_crops:prosperity_gemstone",
+    "essence_crops:awakened_supremium_essence",
+    "essence_crops:awakened_supremium_essence"
+  ],
+  "result": {
+    "id": "essence_crops:awakened_supremium_gemstone",
+    "count": 1
+  }
+}

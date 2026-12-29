@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " E ",
+    "EEE",
+    " Q "
+  ],
+  "key": {
+    "E": "essence_crops:stone_essence",
+    "Q": "essence_crops:nether_quartz_essence"
+  },
+  "result": {
+    "id": "minecraft:andesite",
+    "count": 16
+  }
+}

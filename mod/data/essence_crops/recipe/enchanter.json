@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " E ",
+    " I ",
+    "SSS"
+  ],
+  "key": {
+    "E": "minecraft:enchanting_table",
+    "S": "essence_crops:soulstone",
+    "I": "essence_crops:soulium_ingot"
+  },
+  "result": {
+    "id": "essence_crops:enchanter",
+    "count": 1
+  }
+}

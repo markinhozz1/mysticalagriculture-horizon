@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "RC ",
+    "SD ",
+    "   "
+  ],
+  "key": {
+    "R": "essence_crops:blank_record",
+    "C": "essence_crops:nether_essence",
+    "S": "essence_crops:netherite_essence",
+    "D": "essence_crops:gold_essence"
+  },
+  "result": {
+    "id": "minecraft:music_disc_pigstep",
+    "count": 1
+  }
+}

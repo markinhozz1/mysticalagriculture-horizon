@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " # ",
+    "#X#",
+    " # "
+  ],
+  "key": {
+    "#": "essence_crops:tertium_block",
+    "X": "essence_crops:master_infusion_crystal"
+  },
+  "result": {
+    "id": "essence_crops:imperium_block",
+    "count": 1
+  }
+}

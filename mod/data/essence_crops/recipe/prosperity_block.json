@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "essence_crops:prosperity_shard"
+  },
+  "result": {
+    "id": "essence_crops:prosperity_block",
+    "count": 1
+  }
+}

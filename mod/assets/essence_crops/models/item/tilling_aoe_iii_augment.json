@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "essence_crops:item/augment/tilling_aoe_iii_augment"
+  }
+}

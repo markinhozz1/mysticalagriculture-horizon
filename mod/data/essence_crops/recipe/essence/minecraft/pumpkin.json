@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "EEE",
+    "E E",
+    "EEE"
+  ],
+  "key": {
+    "E": "essence_crops:nature_essence"
+  },
+  "result": {
+    "id": "minecraft:pumpkin",
+    "count": 16
+  }
+}

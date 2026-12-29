@@ -1,0 +1,14 @@
+{
+  "parent": "item/handheld_rod",
+  "textures": {
+    "layer0": "essence_crops:item/gear/tertium_fishing_rod"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "cast": 1
+      },
+      "model": "essence_crops:item/tertium_fishing_rod_cast"
+    }
+  ]
+}

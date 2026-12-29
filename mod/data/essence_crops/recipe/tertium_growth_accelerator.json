@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ESE",
+    "SDS",
+    "ESE"
+  ],
+  "key": {
+    "E": "essence_crops:tertium_essence",
+    "S": "minecraft:stone",
+    "D": "essence_crops:tertium_gemstone"
+  },
+  "result": {
+    "id": "essence_crops:tertium_growth_accelerator",
+    "count": 3
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "essence_crops:item/awakened_supremium_bow",
+  "textures": {
+    "layer0": "essence_crops:item/gear/awakened_supremium_bow_pulling_1"
+  }
+}

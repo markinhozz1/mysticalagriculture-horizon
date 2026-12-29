@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "essence_crops:tertium_ingot"
+  },
+  "result": {
+    "id": "essence_crops:tertium_ingot_block",
+    "count": 1
+  }
+}

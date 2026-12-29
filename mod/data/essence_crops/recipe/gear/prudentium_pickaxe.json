@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " G ",
+    "ISI",
+    " G "
+  ],
+  "key": {
+    "G": "essence_crops:prudentium_gemstone",
+    "I": "essence_crops:prudentium_ingot",
+    "S": "essence_crops:inferium_pickaxe"
+  },
+  "result": {
+    "id": "essence_crops:prudentium_pickaxe",
+    "count": 1
+  }
+}

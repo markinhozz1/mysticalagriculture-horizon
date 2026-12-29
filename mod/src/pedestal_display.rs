@@ -1,4 +1,4 @@
-//! Floating 3D `minecraft:item_display` rendering for Mystical Agriculture pedestals and vessels.
+//! Floating 3D `minecraft:item_display` rendering for Essence Crops pedestals and vessels.
 //!
 //! Renders stored items above `infusion_pedestal`, `awakening_pedestal`, and `essence_vessel`
 //! blocks using Horizon's `minecraft:item_display` entities, tagged with [`DISPLAY_TAG`] and kept
@@ -45,7 +45,7 @@ pub fn clear_runtime_state() {
 fn is_pedestal_or_vessel_id(block_id: &str) -> bool {
     matches!(
         block_id
-            .strip_prefix("mysticalagriculture:")
+            .strip_prefix("essence_crops:")
             .unwrap_or(block_id),
         "infusion_pedestal" | "awakening_pedestal" | "essence_vessel"
     )
@@ -53,7 +53,7 @@ fn is_pedestal_or_vessel_id(block_id: &str) -> bool {
 
 fn display_y_offset(block_id: &str) -> f64 {
     match block_id
-        .strip_prefix("mysticalagriculture:")
+        .strip_prefix("essence_crops:")
         .unwrap_or(block_id)
     {
         "essence_vessel" => 1.18,

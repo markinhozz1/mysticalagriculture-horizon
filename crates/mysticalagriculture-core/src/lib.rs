@@ -1,5 +1,5 @@
 //! Pure Rust domain logic, crop registry, progression tiers, and machine recipes
-//! for the Mystical Agriculture 8.0.30 Horizon port.
+//! for the Essence Crops 8.0.30 Horizon port.
 
 pub mod catalog;
 
@@ -9,7 +9,7 @@ pub use catalog::{
     SOUL_EXTRACTION_RECIPES, STATIC_BLOCKS,
 };
 
-pub const MOD_ID: &str = "mysticalagriculture";
+pub const MOD_ID: &str = "essence_crops";
 pub const MOD_VERSION: &str = "8.0.30";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -94,9 +94,9 @@ pub struct FurnaceRecipe {
     pub count: u32,
 }
 
-/// Strip `mysticalagriculture:` prefix if present.
+/// Strip `essence_crops:` prefix if present.
 pub fn bare_id(id: &str) -> &str {
-    id.strip_prefix("mysticalagriculture:").unwrap_or(id)
+    id.strip_prefix("essence_crops:").unwrap_or(id)
 }
 
 pub fn container_for_block(block_id: &str) -> Option<&'static ContainerDef> {
@@ -126,7 +126,7 @@ pub fn is_augment(item_id: &str) -> bool {
     AUGMENTS.contains(&bare)
 }
 
-/// Authentic Mystical Agriculture Growth Accelerator vertical range (blocks above).
+/// Authentic Essence Crops Growth Accelerator vertical range (blocks above).
 pub fn growth_accelerator_range(block_id: &str) -> Option<i32> {
     match bare_id(block_id) {
         "inferium_growth_accelerator" => Some(12),
@@ -139,7 +139,7 @@ pub fn growth_accelerator_range(block_id: &str) -> Option<i32> {
     }
 }
 
-/// Authentic Mystical Agriculture Essence Farmland tier (1..=5) & bonus seed drop % (10..=35).
+/// Authentic Essence Crops Essence Farmland tier (1..=5) & bonus seed drop % (10..=35).
 pub fn farmland_tier(block_id: &str) -> Option<(u8, u32)> {
     match bare_id(block_id) {
         "inferium_farmland" => Some((1, 10)),
@@ -154,16 +154,16 @@ pub fn farmland_tier(block_id: &str) -> Option<(u8, u32)> {
 /// Essence item -> target Essence Farmland block id.
 pub fn essence_to_farmland(item_id: &str) -> Option<&'static str> {
     match bare_id(item_id) {
-        "inferium_essence" => Some("mysticalagriculture:inferium_farmland"),
-        "prudentium_essence" => Some("mysticalagriculture:prudentium_farmland"),
-        "tertium_essence" => Some("mysticalagriculture:tertium_farmland"),
-        "imperium_essence" => Some("mysticalagriculture:imperium_farmland"),
-        "supremium_essence" => Some("mysticalagriculture:supremium_farmland"),
+        "inferium_essence" => Some("essence_crops:inferium_farmland"),
+        "prudentium_essence" => Some("essence_crops:prudentium_farmland"),
+        "tertium_essence" => Some("essence_crops:tertium_farmland"),
+        "imperium_essence" => Some("essence_crops:imperium_farmland"),
+        "supremium_essence" => Some("essence_crops:supremium_farmland"),
         _ => None,
     }
 }
 
-/// Authentic Mystical Agriculture Watering Can AoE radius (0 = 1x1, 1 = 3x3, ..., 7 = 15x15).
+/// Authentic Essence Crops Watering Can AoE radius (0 = 1x1, 1 = 3x3, ..., 7 = 15x15).
 pub fn watering_can_radius(item_id: &str) -> Option<i32> {
     match bare_id(item_id) {
         "watering_can" => Some(1),                        // 3x3
@@ -177,7 +177,7 @@ pub fn watering_can_radius(item_id: &str) -> Option<i32> {
     }
 }
 
-/// Check if an item is valid solid fuel for Mystical Agriculture machines (coal, charcoal, essence coal, blaze rod, etc.).
+/// Check if an item is valid solid fuel for Essence Crops machines (coal, charcoal, essence coal, blaze rod, etc.).
 pub fn is_machine_fuel(item_id: &str) -> bool {
     matches!(
         item_id,
@@ -188,14 +188,14 @@ pub fn is_machine_fuel(item_id: &str) -> bool {
             | "minecraft:lava_bucket"
             | "minecraft:oak_planks"
             | "minecraft:stick"
-            | "mysticalagriculture:coal_essence"
-            | "mysticalagriculture:fire_essence"
-            | "mysticalagriculture:inferium_essence"
-            | "mysticalagriculture:prudentium_essence"
-            | "mysticalagriculture:tertium_essence"
-            | "mysticalagriculture:imperium_essence"
-            | "mysticalagriculture:supremium_essence"
-            | "mysticalagriculture:awakened_supremium_essence"
+            | "essence_crops:coal_essence"
+            | "essence_crops:fire_essence"
+            | "essence_crops:inferium_essence"
+            | "essence_crops:prudentium_essence"
+            | "essence_crops:tertium_essence"
+            | "essence_crops:imperium_essence"
+            | "essence_crops:supremium_essence"
+            | "essence_crops:awakened_supremium_essence"
     )
 }
 
@@ -299,7 +299,7 @@ pub fn spawner_loot_for_entity(entity_id: &str) -> (&'static str, u32) {
         "minecraft:wither_skeleton" => ("minecraft:wither_skeleton_skull", 1),
         "minecraft:zombie" => ("minecraft:rotten_flesh", 4),
         "minecraft:cod" | "minecraft:salmon" => ("minecraft:cod", 3),
-        _ => ("mysticalagriculture:soul_dust", 2),
+        _ => ("essence_crops:soul_dust", 2),
     }
 }
 
@@ -344,16 +344,16 @@ mod tests {
         let steel = crop_by_id("steel").expect("steel crop must exist");
         assert_eq!(steel.tier, 4);
         assert!(!steel.is_mob);
-        assert_eq!(steel.seeds, "mysticalagriculture:steel_seeds");
+        assert_eq!(steel.seeds, "essence_crops:steel_seeds");
 
         let uranium = crop_by_id("uranium").expect("uranium crop must exist");
         assert_eq!(uranium.tier, 4);
         assert!(!uranium.is_mob);
-        assert_eq!(uranium.essence, "mysticalagriculture:uranium_essence");
+        assert_eq!(uranium.essence, "essence_crops:uranium_essence");
 
-        let repro = find_reprocessor_recipe("mysticalagriculture:steel_seeds")
+        let repro = find_reprocessor_recipe("essence_crops:steel_seeds")
             .expect("steel_seeds reprocessor recipe must exist");
-        assert_eq!(repro.output, "mysticalagriculture:steel_essence");
+        assert_eq!(repro.output, "essence_crops:steel_essence");
         assert_eq!(repro.count, 2);
     }
 
@@ -361,42 +361,42 @@ mod tests {
     fn diamond_seed_infusion_and_reprocessing() {
         let ped = [
             "minecraft:diamond",
-            "mysticalagriculture:supremium_essence",
+            "essence_crops:supremium_essence",
             "minecraft:diamond",
-            "mysticalagriculture:supremium_essence",
+            "essence_crops:supremium_essence",
             "minecraft:diamond",
-            "mysticalagriculture:supremium_essence",
+            "essence_crops:supremium_essence",
             "minecraft:diamond",
-            "mysticalagriculture:supremium_essence",
+            "essence_crops:supremium_essence",
         ];
-        let rec = find_infusion_recipe("mysticalagriculture:prosperity_seed_base", &ped)
+        let rec = find_infusion_recipe("essence_crops:prosperity_seed_base", &ped)
             .expect("diamond_seeds infusion recipe must exist");
-        assert_eq!(rec.output, "mysticalagriculture:diamond_seeds");
+        assert_eq!(rec.output, "essence_crops:diamond_seeds");
         assert_eq!(rec.count, 1);
 
-        let repro = find_reprocessor_recipe("mysticalagriculture:diamond_seeds")
+        let repro = find_reprocessor_recipe("essence_crops:diamond_seeds")
             .expect("diamond_seeds reprocessor recipe must exist");
-        assert_eq!(repro.output, "mysticalagriculture:diamond_essence");
+        assert_eq!(repro.output, "essence_crops:diamond_essence");
         assert_eq!(repro.count, 2);
     }
 
     #[test]
     fn awakened_supremium_awakening_recipe() {
         let ped = [
-            "mysticalagriculture:cognizant_dust",
-            "mysticalagriculture:cognizant_dust",
-            "mysticalagriculture:cognizant_dust",
-            "mysticalagriculture:cognizant_dust",
+            "essence_crops:cognizant_dust",
+            "essence_crops:cognizant_dust",
+            "essence_crops:cognizant_dust",
+            "essence_crops:cognizant_dust",
         ];
         let ess = [
-            ("mysticalagriculture:air_essence", 10),
-            ("mysticalagriculture:earth_essence", 10),
-            ("mysticalagriculture:water_essence", 10),
-            ("mysticalagriculture:fire_essence", 10),
+            ("essence_crops:air_essence", 10),
+            ("essence_crops:earth_essence", 10),
+            ("essence_crops:water_essence", 10),
+            ("essence_crops:fire_essence", 10),
         ];
-        let rec = find_awakening_recipe("mysticalagriculture:supremium_block", &ped, &ess)
+        let rec = find_awakening_recipe("essence_crops:supremium_block", &ped, &ess)
             .expect("awakened_supremium_block awakening recipe must exist");
-        assert_eq!(rec.output, "mysticalagriculture:awakened_supremium_block");
+        assert_eq!(rec.output, "essence_crops:awakened_supremium_block");
     }
 
     #[test]
@@ -406,8 +406,8 @@ mod tests {
         assert_eq!(farmland_tier("supremium_farmland"), Some((5, 35)));
         assert_eq!(watering_can_radius("awakened_supremium_watering_can"), Some(7));
         assert_eq!(
-            essence_to_farmland("mysticalagriculture:tertium_essence"),
-            Some("mysticalagriculture:tertium_farmland")
+            essence_to_farmland("essence_crops:tertium_essence"),
+            Some("essence_crops:tertium_farmland")
         );
     }
 }

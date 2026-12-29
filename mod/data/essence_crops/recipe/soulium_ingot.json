@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "essence_crops:prosperity_ingot",
+    "essence_crops:soulium_dust",
+    "essence_crops:soulium_dust"
+  ],
+  "result": {
+    "id": "essence_crops:soulium_ingot",
+    "count": 1
+  }
+}

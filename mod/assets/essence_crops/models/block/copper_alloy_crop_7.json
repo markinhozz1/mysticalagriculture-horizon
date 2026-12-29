@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/crop",
+  "render_type": "cutout",
+  "textures": {
+    "crop": "essence_crops:block/crop/copper_alloy_crop_7"
+  }
+}

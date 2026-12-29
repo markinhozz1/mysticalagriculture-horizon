@@ -1,0 +1,6 @@
+{
+  "parent": "essence_crops:block/mystical_mob_crop_7",
+  "textures": {
+    "flower": "essence_crops:block/flower/turtle_flower"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "essence_crops:soulstone_cobble",
+  "result": {
+    "id": "essence_crops:soulstone_cobble_stairs",
+    "count": 1
+  }
+}

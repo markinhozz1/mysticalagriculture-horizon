@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "EEE",
+    "EFE",
+    "EEE"
+  ],
+  "key": {
+    "E": "essence_crops:nether_essence",
+    "F": "essence_crops:earth_essence"
+  },
+  "result": {
+    "id": "minecraft:soul_soil",
+    "count": 16
+  }
+}

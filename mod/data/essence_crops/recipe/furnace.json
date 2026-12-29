@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ISI",
+    "HBH",
+    "ISI"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "S": "essence_crops:prosperity_ingot",
+    "H": "minecraft:furnace",
+    "B": "essence_crops:machine_frame"
+  },
+  "result": {
+    "id": "essence_crops:furnace",
+    "count": 1
+  }
+}
